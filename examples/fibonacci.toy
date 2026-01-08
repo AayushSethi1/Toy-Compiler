@@ -1,0 +1,26 @@
+program Fibonacci {
+    function main(): void {
+        var n: int = 10;
+        var a: int = 0;
+        var b: int = 1;
+        var i: int = 2;
+        var temp: int;
+        
+        if (n == 0) {
+            print(a);
+        } else {
+            if (n == 1) {
+                print(b);
+            } else {
+            while (i <= n) {
+                temp = a + b;
+                a = b;
+                b = temp;
+                i = i + 1;
+            }
+            print(b);
+            }
+        }
+        return;
+    }
+}

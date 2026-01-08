@@ -1,0 +1,30 @@
+program Conditional {
+    function main(): void {
+        var x: int = 25;
+        var y: int = 30;
+        var max: int;
+        var result: int;
+        
+        if (x > y) {
+            max = x;
+        } else {
+            max = y;
+        }
+        
+        print(max);
+        
+        if (x == y) {
+            result = 0;
+        } else {
+            if (x < y) {
+                result = 1;
+            } else {
+                result = 2;
+            }
+        }
+        
+        print(result);
+        
+        return;
+    }
+}

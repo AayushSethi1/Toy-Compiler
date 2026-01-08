@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toy Compiler - Documentation</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Toy Compiler</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/compile">Compiler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/documentation">Documentation</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="my-4">Toy Language Documentation</h1>
+        
+        <div class="docs-container">
+            <div class="docs-section">
+                <h2>Language Overview</h2>
+                <p>The Toy language is a simple, statically-typed programming language designed for educational purposes. It includes basic programming constructs such as variables, functions, conditionals, and loops. The language is compiled to Python code.</p>
+            </div>
+            
+            <div class="docs-section">
+                <h2>Program Structure</h2>
+                <p>A program in the Toy language consists of a program declaration followed by a block of statements and function declarations.</p>
+                
+                <div class="docs-code">
+<pre>program ProgramName {
+    // program statements and function declarations
+}</pre>
+                </div>
+            </div>
+            
+            <div class="docs-section">
+                <h2>Data Types</h2>
+                <p>The Toy language supports the following data types:</p>
+                <ul>
+                    <li><code>int</code> - Integer numbers</li>
+                    <li><code>float</code> - Floating-point numbers</li>
+                    <li><code>string</code> - Text strings</li>
+                    <li><code>boolean</code> - Boolean values (<code>true</code> or <code>false</code>)</li>
+                </ul>
+            </div>
+            
+            <div class="docs-section">
+                <h2>Variables</h2>
+                <p>Variables must be declared before use, with a type and optional initial value.</p>
+                
+                <h3>Variable Declaration</h3>
+                <div class="docs-code">
+<pre>var identifier: type;
+var identifier: type = value;</pre>
+                </div>
+                
+                <h3>Examples</h3>
+                <div class="docs-code">
+<pre>var count: int;
+var pi: float = 3.14;
+var name: string = "John";
+var isActive: boolean = true;</pre>
+                </div>
+            </div>
+            
+            <div class="docs-section">
+                <h2>Operators</h2>
+                
+                <h3>Arithmetic Operators</h3>
+                <ul>
+                    <li><code>+</code> - Addition</li>
+                    <li><code>-</code> - Subtraction</li>
+                    <li><code>*</code> - Multiplication</li>
+                    <li><code>/</code> - Division</li>
+                    <li><code>%</code> - Modulo (remainder)</li>
+                </ul>
+                
+                <h3>Comparison Operators</h3>
+                <ul>
+                    <li><code>==</code> - Equal to</li>
+                    <li><code>!=</code> - Not equal to</li>
+                    <li><code><</code> - Less than</li>
+                    <li><code>></code> - Greater than</li>
+                    <li><code><=</code> - Less than or equal to</li>
+                    <li><code>>=</code> - Greater than or equal to</li>
+                </ul>
+                
+                <h3>Logical Operators</h3>
+                <ul>
+                    <li><code>&&</code> - Logical AND</li>
+                    <li><code>||</code> - Logical OR</li>
+                    <li><code>!</code> - Logical NOT</li>
+                </ul>
+                
+                <h3>Assignment Operator</h3>
+                <ul>
+                    <li><code>=</code> - Assignment</li>
+                </ul>
+            </div>
+            
+            <div class="docs-section">
+                <h2>Control Structures</h2>
+                
+                <h3>If Statement</h3>
+                <div class="docs-code">
+<pre>if (condition) {
+    // statements
+} else {
+    // statements
+}</pre>
+                </div>
+                
+                <h3>While Loop</h3>
+                <div class="docs-code">
+<pre>while (condition) {
+    // statements
+}</pre>
+                </div>
+                
+                <h3>For Loop</h3>
+                <div class="docs-code">
+<pre>for (initialization; condition; update) {
+    // statements
+}</pre>
+                </div>
+                
+                <h3>Examples</h3>
+                <div class="docs-code">
+<pre>// If statement
+if (x > 10) {
+    print("x is greater than 10");
+} else {
+    print("x is not greater than 10");
+}
+
+// While loop
+var i: int = 0;
+while (i < 5) {
+    print(i);
+    i = i + 1;
+}
+
+// For loop
+for (var j: int = 0; j < 5; j = j + 1) {
+    print(j);
+}</pre>
+                </div>
+            </div>
+            
+            <div class="docs-section">
+                <h2>Functions</h2>
+                
+                <h3>Function Declaration</h3>
+                <div class="docs-code">
+<pre>function identifier(parameter1: type, parameter2: type, ...): returnType {
+    // function body
+    return expression;
+}</pre>
+                </div>
+                
+                <h3>Function Call</h3>
+                <div class="docs-code">
+<pre>identifier(argument1, argument2, ...);</pre>
+                </div>
+                
+                <h3>Examples</h3>
+                <div class="docs-code">
+<pre>// Function declaration
+function add(a: int, b: int): int {
+    return a + b;
+}
+
+// Function call
+var result: int = add(5, 3);
+print(result);</pre>
+                </div>
+            </div>
+            
+            <div class="docs-section">
+                <h2>Built-in Functions</h2>
+                
+                <h3>print</h3>
+                <p>Outputs a value to the console.</p>
+                <div class="docs-code">
+<pre>print(expression);</pre>
+                </div>
+            </div>
+            
+            <div class="docs-section">
+                <h2>Comments</h2>
+                <p>Comments start with <code>//</code> and continue to the end of the line.</p>
+                <div class="docs-code">
+<pre>// This is a comment</pre>
+                </div>
+            </div>
+            
+            <div class="docs-section">
+                <h2>Example Programs</h2>
+                
+                <h3>Hello World</h3>
+                <div class="docs-code">
+<pre>program HelloWorld {
+    function main(): void {
+        print("Hello, World!");
+    }
+}</pre>
+                </div>
+                
+                <h3>Factorial</h3>
+                <div class="docs-code">
+<pre>program Factorial {
+    function factorial(n: int): int {
+        if (n <= 1) {
+            return 1;
+        } else {
+            return n * factorial(n - 1);
+        }
+    }
+    
+    function main(): void {
+        var result: int = factorial(5);
+        print(result);  // Outputs: 120
+    }
+}</pre>
+                </div>
+                
+                <h3>Fibonacci</h3>
+                <div class="docs-code">
+<pre>program Fibonacci {
+    function fibonacci(n: int): int {
+        if (n <= 1) {
+            return n;
+        } else {
+            return fibonacci(n - 1) + fibonacci(n - 2);
+        }
+    }
+    
+    function main(): void {
+        var n: int = 10;
+        var result: int = fibonacci(n);
+        print(result);  // Outputs: 55
+    }
+}</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Toy Compiler</h5>
+                    <p>A demonstration of compiler design principles</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Built with Python, PLY, and Flask</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

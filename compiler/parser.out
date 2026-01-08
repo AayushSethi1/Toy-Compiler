@@ -1,0 +1,3352 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> PROGRAM ID LBRACE block RBRACE
+Rule 2     block -> statement_list
+Rule 3     statement_list -> statement
+Rule 4     statement_list -> statement statement_list
+Rule 5     statement -> var_declaration
+Rule 6     statement -> assignment
+Rule 7     statement -> if_statement
+Rule 8     statement -> while_statement
+Rule 9     statement -> for_statement
+Rule 10    statement -> function_declaration
+Rule 11    statement -> function_call SEMICOLON
+Rule 12    statement -> return_statement
+Rule 13    statement -> print_statement
+Rule 14    var_declaration -> VAR ID COLON type SEMICOLON
+Rule 15    var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON
+Rule 16    type -> INTEGER
+Rule 17    type -> FLOAT
+Rule 18    type -> STRING
+Rule 19    type -> BOOLEAN
+Rule 20    type -> VOID
+Rule 21    assignment -> ID ASSIGN expression SEMICOLON
+Rule 22    expression -> logical_expression
+Rule 23    logical_expression -> comparison_expression
+Rule 24    logical_expression -> logical_expression AND comparison_expression
+Rule 25    logical_expression -> logical_expression OR comparison_expression
+Rule 26    comparison_expression -> arithmetic_expression
+Rule 27    comparison_expression -> comparison_expression EQ arithmetic_expression
+Rule 28    comparison_expression -> comparison_expression NE arithmetic_expression
+Rule 29    comparison_expression -> comparison_expression LT arithmetic_expression
+Rule 30    comparison_expression -> comparison_expression GT arithmetic_expression
+Rule 31    comparison_expression -> comparison_expression LE arithmetic_expression
+Rule 32    comparison_expression -> comparison_expression GE arithmetic_expression
+Rule 33    arithmetic_expression -> term
+Rule 34    arithmetic_expression -> arithmetic_expression PLUS term
+Rule 35    arithmetic_expression -> arithmetic_expression MINUS term
+Rule 36    term -> factor
+Rule 37    term -> term TIMES factor
+Rule 38    term -> term DIVIDE factor
+Rule 39    term -> term MODULO factor
+Rule 40    factor -> primary
+Rule 41    factor -> PLUS factor
+Rule 42    factor -> MINUS factor
+Rule 43    factor -> NOT factor
+Rule 44    primary -> ID
+Rule 45    primary -> INTEGER_CONST
+Rule 46    primary -> FLOAT_CONST
+Rule 47    primary -> STRING_CONST
+Rule 48    primary -> TRUE
+Rule 49    primary -> FALSE
+Rule 50    primary -> LPAREN expression RPAREN
+Rule 51    primary -> function_call
+Rule 52    if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE
+Rule 53    if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE
+Rule 54    while_statement -> WHILE LPAREN expression RPAREN LBRACE block RBRACE
+Rule 55    for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE
+Rule 56    function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE
+Rule 57    function_declaration -> FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE
+Rule 58    parameter_list -> parameter
+Rule 59    parameter_list -> parameter COMMA parameter_list
+Rule 60    parameter -> ID COLON type
+Rule 61    function_call -> ID LPAREN argument_list RPAREN
+Rule 62    function_call -> ID LPAREN RPAREN
+Rule 63    argument_list -> expression
+Rule 64    argument_list -> expression COMMA argument_list
+Rule 65    return_statement -> RETURN expression SEMICOLON
+Rule 66    return_statement -> RETURN SEMICOLON
+Rule 67    print_statement -> PRINT LPAREN expression RPAREN SEMICOLON
+
+Terminals, with rules where they appear
+
+AND                  : 24
+ASSIGN               : 15 21
+BOOLEAN              : 19
+COLON                : 14 15 56 57 60
+COMMA                : 59 64
+DIVIDE               : 38
+ELSE                 : 53
+EQ                   : 27
+FALSE                : 49
+FLOAT                : 17
+FLOAT_CONST          : 46
+FOR                  : 55
+FUNCTION             : 56 57
+GE                   : 32
+GT                   : 30
+ID                   : 1 14 15 21 44 56 57 60 61 62
+IF                   : 52 53
+INTEGER              : 16
+INTEGER_CONST        : 45
+LBRACE               : 1 52 53 53 54 55 56 57
+LE                   : 31
+LPAREN               : 50 52 53 54 55 56 57 61 62 67
+LT                   : 29
+MINUS                : 35 42
+MODULO               : 39
+NE                   : 28
+NOT                  : 43
+OR                   : 25
+PLUS                 : 34 41
+PRINT                : 67
+PROGRAM              : 1
+RBRACE               : 1 52 53 53 54 55 56 57
+RETURN               : 65 66
+RPAREN               : 50 52 53 54 55 56 57 61 62 67
+SEMICOLON            : 11 14 15 21 55 65 66 67
+STRING               : 18
+STRING_CONST         : 47
+TIMES                : 37
+TRUE                 : 48
+VAR                  : 14 15
+VOID                 : 20
+WHILE                : 54
+error                : 
+
+Nonterminals, with rules where they appear
+
+argument_list        : 61 64
+arithmetic_expression : 26 27 28 29 30 31 32 34 35
+assignment           : 6 55
+block                : 1 52 53 53 54 55 56 57
+comparison_expression : 23 24 25 27 28 29 30 31 32
+expression           : 15 21 50 52 53 54 55 63 64 65 67
+factor               : 36 37 38 39 41 42 43
+for_statement        : 9
+function_call        : 11 51
+function_declaration : 10
+if_statement         : 7
+logical_expression   : 22 24 25
+parameter            : 58 59
+parameter_list       : 56 59
+primary              : 40
+print_statement      : 13
+program              : 0
+return_statement     : 12
+statement            : 3 4
+statement_list       : 2 4
+term                 : 33 34 35 37 38 39
+type                 : 14 15 56 57 60
+var_declaration      : 5 55
+while_statement      : 8
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . PROGRAM ID LBRACE block RBRACE
+
+    PROGRAM         shift and go to state 2
+
+    program                        shift and go to state 1
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> PROGRAM . ID LBRACE block RBRACE
+
+    ID              shift and go to state 3
+
+
+state 3
+
+    (1) program -> PROGRAM ID . LBRACE block RBRACE
+
+    LBRACE          shift and go to state 4
+
+
+state 4
+
+    (1) program -> PROGRAM ID LBRACE . block RBRACE
+    (2) block -> . statement_list
+    (3) statement_list -> . statement
+    (4) statement_list -> . statement statement_list
+    (5) statement -> . var_declaration
+    (6) statement -> . assignment
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) statement -> . for_statement
+    (10) statement -> . function_declaration
+    (11) statement -> . function_call SEMICOLON
+    (12) statement -> . return_statement
+    (13) statement -> . print_statement
+    (14) var_declaration -> . VAR ID COLON type SEMICOLON
+    (15) var_declaration -> . VAR ID COLON type ASSIGN expression SEMICOLON
+    (21) assignment -> . ID ASSIGN expression SEMICOLON
+    (52) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE
+    (53) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE
+    (54) while_statement -> . WHILE LPAREN expression RPAREN LBRACE block RBRACE
+    (55) for_statement -> . FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE
+    (56) function_declaration -> . FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE
+    (57) function_declaration -> . FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+    (65) return_statement -> . RETURN expression SEMICOLON
+    (66) return_statement -> . RETURN SEMICOLON
+    (67) print_statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+
+    VAR             shift and go to state 18
+    ID              shift and go to state 5
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    FUNCTION        shift and go to state 22
+    RETURN          shift and go to state 23
+    PRINT           shift and go to state 24
+
+    block                          shift and go to state 6
+    statement_list                 shift and go to state 7
+    statement                      shift and go to state 8
+    var_declaration                shift and go to state 9
+    assignment                     shift and go to state 10
+    if_statement                   shift and go to state 11
+    while_statement                shift and go to state 12
+    for_statement                  shift and go to state 13
+    function_declaration           shift and go to state 14
+    function_call                  shift and go to state 15
+    return_statement               shift and go to state 16
+    print_statement                shift and go to state 17
+
+state 5
+
+    (21) assignment -> ID . ASSIGN expression SEMICOLON
+    (61) function_call -> ID . LPAREN argument_list RPAREN
+    (62) function_call -> ID . LPAREN RPAREN
+
+    ASSIGN          shift and go to state 25
+    LPAREN          shift and go to state 26
+
+
+state 6
+
+    (1) program -> PROGRAM ID LBRACE block . RBRACE
+
+    RBRACE          shift and go to state 27
+
+
+state 7
+
+    (2) block -> statement_list .
+
+    RBRACE          reduce using rule 2 (block -> statement_list .)
+
+
+state 8
+
+    (3) statement_list -> statement .
+    (4) statement_list -> statement . statement_list
+    (3) statement_list -> . statement
+    (4) statement_list -> . statement statement_list
+    (5) statement -> . var_declaration
+    (6) statement -> . assignment
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) statement -> . for_statement
+    (10) statement -> . function_declaration
+    (11) statement -> . function_call SEMICOLON
+    (12) statement -> . return_statement
+    (13) statement -> . print_statement
+    (14) var_declaration -> . VAR ID COLON type SEMICOLON
+    (15) var_declaration -> . VAR ID COLON type ASSIGN expression SEMICOLON
+    (21) assignment -> . ID ASSIGN expression SEMICOLON
+    (52) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE
+    (53) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE
+    (54) while_statement -> . WHILE LPAREN expression RPAREN LBRACE block RBRACE
+    (55) for_statement -> . FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE
+    (56) function_declaration -> . FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE
+    (57) function_declaration -> . FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+    (65) return_statement -> . RETURN expression SEMICOLON
+    (66) return_statement -> . RETURN SEMICOLON
+    (67) print_statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+
+    RBRACE          reduce using rule 3 (statement_list -> statement .)
+    VAR             shift and go to state 18
+    ID              shift and go to state 5
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    FUNCTION        shift and go to state 22
+    RETURN          shift and go to state 23
+    PRINT           shift and go to state 24
+
+    statement                      shift and go to state 8
+    statement_list                 shift and go to state 28
+    var_declaration                shift and go to state 9
+    assignment                     shift and go to state 10
+    if_statement                   shift and go to state 11
+    while_statement                shift and go to state 12
+    for_statement                  shift and go to state 13
+    function_declaration           shift and go to state 14
+    function_call                  shift and go to state 15
+    return_statement               shift and go to state 16
+    print_statement                shift and go to state 17
+
+state 9
+
+    (5) statement -> var_declaration .
+
+    VAR             reduce using rule 5 (statement -> var_declaration .)
+    ID              reduce using rule 5 (statement -> var_declaration .)
+    IF              reduce using rule 5 (statement -> var_declaration .)
+    WHILE           reduce using rule 5 (statement -> var_declaration .)
+    FOR             reduce using rule 5 (statement -> var_declaration .)
+    FUNCTION        reduce using rule 5 (statement -> var_declaration .)
+    RETURN          reduce using rule 5 (statement -> var_declaration .)
+    PRINT           reduce using rule 5 (statement -> var_declaration .)
+    RBRACE          reduce using rule 5 (statement -> var_declaration .)
+
+
+state 10
+
+    (6) statement -> assignment .
+
+    VAR             reduce using rule 6 (statement -> assignment .)
+    ID              reduce using rule 6 (statement -> assignment .)
+    IF              reduce using rule 6 (statement -> assignment .)
+    WHILE           reduce using rule 6 (statement -> assignment .)
+    FOR             reduce using rule 6 (statement -> assignment .)
+    FUNCTION        reduce using rule 6 (statement -> assignment .)
+    RETURN          reduce using rule 6 (statement -> assignment .)
+    PRINT           reduce using rule 6 (statement -> assignment .)
+    RBRACE          reduce using rule 6 (statement -> assignment .)
+
+
+state 11
+
+    (7) statement -> if_statement .
+
+    VAR             reduce using rule 7 (statement -> if_statement .)
+    ID              reduce using rule 7 (statement -> if_statement .)
+    IF              reduce using rule 7 (statement -> if_statement .)
+    WHILE           reduce using rule 7 (statement -> if_statement .)
+    FOR             reduce using rule 7 (statement -> if_statement .)
+    FUNCTION        reduce using rule 7 (statement -> if_statement .)
+    RETURN          reduce using rule 7 (statement -> if_statement .)
+    PRINT           reduce using rule 7 (statement -> if_statement .)
+    RBRACE          reduce using rule 7 (statement -> if_statement .)
+
+
+state 12
+
+    (8) statement -> while_statement .
+
+    VAR             reduce using rule 8 (statement -> while_statement .)
+    ID              reduce using rule 8 (statement -> while_statement .)
+    IF              reduce using rule 8 (statement -> while_statement .)
+    WHILE           reduce using rule 8 (statement -> while_statement .)
+    FOR             reduce using rule 8 (statement -> while_statement .)
+    FUNCTION        reduce using rule 8 (statement -> while_statement .)
+    RETURN          reduce using rule 8 (statement -> while_statement .)
+    PRINT           reduce using rule 8 (statement -> while_statement .)
+    RBRACE          reduce using rule 8 (statement -> while_statement .)
+
+
+state 13
+
+    (9) statement -> for_statement .
+
+    VAR             reduce using rule 9 (statement -> for_statement .)
+    ID              reduce using rule 9 (statement -> for_statement .)
+    IF              reduce using rule 9 (statement -> for_statement .)
+    WHILE           reduce using rule 9 (statement -> for_statement .)
+    FOR             reduce using rule 9 (statement -> for_statement .)
+    FUNCTION        reduce using rule 9 (statement -> for_statement .)
+    RETURN          reduce using rule 9 (statement -> for_statement .)
+    PRINT           reduce using rule 9 (statement -> for_statement .)
+    RBRACE          reduce using rule 9 (statement -> for_statement .)
+
+
+state 14
+
+    (10) statement -> function_declaration .
+
+    VAR             reduce using rule 10 (statement -> function_declaration .)
+    ID              reduce using rule 10 (statement -> function_declaration .)
+    IF              reduce using rule 10 (statement -> function_declaration .)
+    WHILE           reduce using rule 10 (statement -> function_declaration .)
+    FOR             reduce using rule 10 (statement -> function_declaration .)
+    FUNCTION        reduce using rule 10 (statement -> function_declaration .)
+    RETURN          reduce using rule 10 (statement -> function_declaration .)
+    PRINT           reduce using rule 10 (statement -> function_declaration .)
+    RBRACE          reduce using rule 10 (statement -> function_declaration .)
+
+
+state 15
+
+    (11) statement -> function_call . SEMICOLON
+
+    SEMICOLON       shift and go to state 29
+
+
+state 16
+
+    (12) statement -> return_statement .
+
+    VAR             reduce using rule 12 (statement -> return_statement .)
+    ID              reduce using rule 12 (statement -> return_statement .)
+    IF              reduce using rule 12 (statement -> return_statement .)
+    WHILE           reduce using rule 12 (statement -> return_statement .)
+    FOR             reduce using rule 12 (statement -> return_statement .)
+    FUNCTION        reduce using rule 12 (statement -> return_statement .)
+    RETURN          reduce using rule 12 (statement -> return_statement .)
+    PRINT           reduce using rule 12 (statement -> return_statement .)
+    RBRACE          reduce using rule 12 (statement -> return_statement .)
+
+
+state 17
+
+    (13) statement -> print_statement .
+
+    VAR             reduce using rule 13 (statement -> print_statement .)
+    ID              reduce using rule 13 (statement -> print_statement .)
+    IF              reduce using rule 13 (statement -> print_statement .)
+    WHILE           reduce using rule 13 (statement -> print_statement .)
+    FOR             reduce using rule 13 (statement -> print_statement .)
+    FUNCTION        reduce using rule 13 (statement -> print_statement .)
+    RETURN          reduce using rule 13 (statement -> print_statement .)
+    PRINT           reduce using rule 13 (statement -> print_statement .)
+    RBRACE          reduce using rule 13 (statement -> print_statement .)
+
+
+state 18
+
+    (14) var_declaration -> VAR . ID COLON type SEMICOLON
+    (15) var_declaration -> VAR . ID COLON type ASSIGN expression SEMICOLON
+
+    ID              shift and go to state 30
+
+
+state 19
+
+    (52) if_statement -> IF . LPAREN expression RPAREN LBRACE block RBRACE
+    (53) if_statement -> IF . LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE
+
+    LPAREN          shift and go to state 31
+
+
+state 20
+
+    (54) while_statement -> WHILE . LPAREN expression RPAREN LBRACE block RBRACE
+
+    LPAREN          shift and go to state 32
+
+
+state 21
+
+    (55) for_statement -> FOR . LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE
+
+    LPAREN          shift and go to state 33
+
+
+state 22
+
+    (56) function_declaration -> FUNCTION . ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE
+    (57) function_declaration -> FUNCTION . ID LPAREN RPAREN COLON type LBRACE block RBRACE
+
+    ID              shift and go to state 34
+
+
+state 23
+
+    (65) return_statement -> RETURN . expression SEMICOLON
+    (66) return_statement -> RETURN . SEMICOLON
+    (22) expression -> . logical_expression
+    (23) logical_expression -> . comparison_expression
+    (24) logical_expression -> . logical_expression AND comparison_expression
+    (25) logical_expression -> . logical_expression OR comparison_expression
+    (26) comparison_expression -> . arithmetic_expression
+    (27) comparison_expression -> . comparison_expression EQ arithmetic_expression
+    (28) comparison_expression -> . comparison_expression NE arithmetic_expression
+    (29) comparison_expression -> . comparison_expression LT arithmetic_expression
+    (30) comparison_expression -> . comparison_expression GT arithmetic_expression
+    (31) comparison_expression -> . comparison_expression LE arithmetic_expression
+    (32) comparison_expression -> . comparison_expression GE arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    SEMICOLON       shift and go to state 36
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    expression                     shift and go to state 35
+    logical_expression             shift and go to state 37
+    comparison_expression          shift and go to state 38
+    arithmetic_expression          shift and go to state 39
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 24
+
+    (67) print_statement -> PRINT . LPAREN expression RPAREN SEMICOLON
+
+    LPAREN          shift and go to state 54
+
+
+state 25
+
+    (21) assignment -> ID ASSIGN . expression SEMICOLON
+    (22) expression -> . logical_expression
+    (23) logical_expression -> . comparison_expression
+    (24) logical_expression -> . logical_expression AND comparison_expression
+    (25) logical_expression -> . logical_expression OR comparison_expression
+    (26) comparison_expression -> . arithmetic_expression
+    (27) comparison_expression -> . comparison_expression EQ arithmetic_expression
+    (28) comparison_expression -> . comparison_expression NE arithmetic_expression
+    (29) comparison_expression -> . comparison_expression LT arithmetic_expression
+    (30) comparison_expression -> . comparison_expression GT arithmetic_expression
+    (31) comparison_expression -> . comparison_expression LE arithmetic_expression
+    (32) comparison_expression -> . comparison_expression GE arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    expression                     shift and go to state 55
+    logical_expression             shift and go to state 37
+    comparison_expression          shift and go to state 38
+    arithmetic_expression          shift and go to state 39
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 26
+
+    (61) function_call -> ID LPAREN . argument_list RPAREN
+    (62) function_call -> ID LPAREN . RPAREN
+    (63) argument_list -> . expression
+    (64) argument_list -> . expression COMMA argument_list
+    (22) expression -> . logical_expression
+    (23) logical_expression -> . comparison_expression
+    (24) logical_expression -> . logical_expression AND comparison_expression
+    (25) logical_expression -> . logical_expression OR comparison_expression
+    (26) comparison_expression -> . arithmetic_expression
+    (27) comparison_expression -> . comparison_expression EQ arithmetic_expression
+    (28) comparison_expression -> . comparison_expression NE arithmetic_expression
+    (29) comparison_expression -> . comparison_expression LT arithmetic_expression
+    (30) comparison_expression -> . comparison_expression GT arithmetic_expression
+    (31) comparison_expression -> . comparison_expression LE arithmetic_expression
+    (32) comparison_expression -> . comparison_expression GE arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    RPAREN          shift and go to state 57
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    argument_list                  shift and go to state 56
+    expression                     shift and go to state 58
+    logical_expression             shift and go to state 37
+    comparison_expression          shift and go to state 38
+    arithmetic_expression          shift and go to state 39
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 27
+
+    (1) program -> PROGRAM ID LBRACE block RBRACE .
+
+    $end            reduce using rule 1 (program -> PROGRAM ID LBRACE block RBRACE .)
+
+
+state 28
+
+    (4) statement_list -> statement statement_list .
+
+    RBRACE          reduce using rule 4 (statement_list -> statement statement_list .)
+
+
+state 29
+
+    (11) statement -> function_call SEMICOLON .
+
+    VAR             reduce using rule 11 (statement -> function_call SEMICOLON .)
+    ID              reduce using rule 11 (statement -> function_call SEMICOLON .)
+    IF              reduce using rule 11 (statement -> function_call SEMICOLON .)
+    WHILE           reduce using rule 11 (statement -> function_call SEMICOLON .)
+    FOR             reduce using rule 11 (statement -> function_call SEMICOLON .)
+    FUNCTION        reduce using rule 11 (statement -> function_call SEMICOLON .)
+    RETURN          reduce using rule 11 (statement -> function_call SEMICOLON .)
+    PRINT           reduce using rule 11 (statement -> function_call SEMICOLON .)
+    RBRACE          reduce using rule 11 (statement -> function_call SEMICOLON .)
+
+
+state 30
+
+    (14) var_declaration -> VAR ID . COLON type SEMICOLON
+    (15) var_declaration -> VAR ID . COLON type ASSIGN expression SEMICOLON
+
+    COLON           shift and go to state 59
+
+
+state 31
+
+    (52) if_statement -> IF LPAREN . expression RPAREN LBRACE block RBRACE
+    (53) if_statement -> IF LPAREN . expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE
+    (22) expression -> . logical_expression
+    (23) logical_expression -> . comparison_expression
+    (24) logical_expression -> . logical_expression AND comparison_expression
+    (25) logical_expression -> . logical_expression OR comparison_expression
+    (26) comparison_expression -> . arithmetic_expression
+    (27) comparison_expression -> . comparison_expression EQ arithmetic_expression
+    (28) comparison_expression -> . comparison_expression NE arithmetic_expression
+    (29) comparison_expression -> . comparison_expression LT arithmetic_expression
+    (30) comparison_expression -> . comparison_expression GT arithmetic_expression
+    (31) comparison_expression -> . comparison_expression LE arithmetic_expression
+    (32) comparison_expression -> . comparison_expression GE arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    expression                     shift and go to state 60
+    logical_expression             shift and go to state 37
+    comparison_expression          shift and go to state 38
+    arithmetic_expression          shift and go to state 39
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 32
+
+    (54) while_statement -> WHILE LPAREN . expression RPAREN LBRACE block RBRACE
+    (22) expression -> . logical_expression
+    (23) logical_expression -> . comparison_expression
+    (24) logical_expression -> . logical_expression AND comparison_expression
+    (25) logical_expression -> . logical_expression OR comparison_expression
+    (26) comparison_expression -> . arithmetic_expression
+    (27) comparison_expression -> . comparison_expression EQ arithmetic_expression
+    (28) comparison_expression -> . comparison_expression NE arithmetic_expression
+    (29) comparison_expression -> . comparison_expression LT arithmetic_expression
+    (30) comparison_expression -> . comparison_expression GT arithmetic_expression
+    (31) comparison_expression -> . comparison_expression LE arithmetic_expression
+    (32) comparison_expression -> . comparison_expression GE arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    expression                     shift and go to state 61
+    logical_expression             shift and go to state 37
+    comparison_expression          shift and go to state 38
+    arithmetic_expression          shift and go to state 39
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 33
+
+    (55) for_statement -> FOR LPAREN . var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE
+    (14) var_declaration -> . VAR ID COLON type SEMICOLON
+    (15) var_declaration -> . VAR ID COLON type ASSIGN expression SEMICOLON
+
+    VAR             shift and go to state 18
+
+    var_declaration                shift and go to state 62
+
+state 34
+
+    (56) function_declaration -> FUNCTION ID . LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE
+    (57) function_declaration -> FUNCTION ID . LPAREN RPAREN COLON type LBRACE block RBRACE
+
+    LPAREN          shift and go to state 63
+
+
+state 35
+
+    (65) return_statement -> RETURN expression . SEMICOLON
+
+    SEMICOLON       shift and go to state 64
+
+
+state 36
+
+    (66) return_statement -> RETURN SEMICOLON .
+
+    VAR             reduce using rule 66 (return_statement -> RETURN SEMICOLON .)
+    ID              reduce using rule 66 (return_statement -> RETURN SEMICOLON .)
+    IF              reduce using rule 66 (return_statement -> RETURN SEMICOLON .)
+    WHILE           reduce using rule 66 (return_statement -> RETURN SEMICOLON .)
+    FOR             reduce using rule 66 (return_statement -> RETURN SEMICOLON .)
+    FUNCTION        reduce using rule 66 (return_statement -> RETURN SEMICOLON .)
+    RETURN          reduce using rule 66 (return_statement -> RETURN SEMICOLON .)
+    PRINT           reduce using rule 66 (return_statement -> RETURN SEMICOLON .)
+    RBRACE          reduce using rule 66 (return_statement -> RETURN SEMICOLON .)
+
+
+state 37
+
+    (22) expression -> logical_expression .
+    (24) logical_expression -> logical_expression . AND comparison_expression
+    (25) logical_expression -> logical_expression . OR comparison_expression
+
+    SEMICOLON       reduce using rule 22 (expression -> logical_expression .)
+    COMMA           reduce using rule 22 (expression -> logical_expression .)
+    RPAREN          reduce using rule 22 (expression -> logical_expression .)
+    AND             shift and go to state 65
+    OR              shift and go to state 66
+
+
+state 38
+
+    (23) logical_expression -> comparison_expression .
+    (27) comparison_expression -> comparison_expression . EQ arithmetic_expression
+    (28) comparison_expression -> comparison_expression . NE arithmetic_expression
+    (29) comparison_expression -> comparison_expression . LT arithmetic_expression
+    (30) comparison_expression -> comparison_expression . GT arithmetic_expression
+    (31) comparison_expression -> comparison_expression . LE arithmetic_expression
+    (32) comparison_expression -> comparison_expression . GE arithmetic_expression
+
+    AND             reduce using rule 23 (logical_expression -> comparison_expression .)
+    OR              reduce using rule 23 (logical_expression -> comparison_expression .)
+    SEMICOLON       reduce using rule 23 (logical_expression -> comparison_expression .)
+    COMMA           reduce using rule 23 (logical_expression -> comparison_expression .)
+    RPAREN          reduce using rule 23 (logical_expression -> comparison_expression .)
+    EQ              shift and go to state 67
+    NE              shift and go to state 68
+    LT              shift and go to state 69
+    GT              shift and go to state 70
+    LE              shift and go to state 71
+    GE              shift and go to state 72
+
+
+state 39
+
+    (26) comparison_expression -> arithmetic_expression .
+    (34) arithmetic_expression -> arithmetic_expression . PLUS term
+    (35) arithmetic_expression -> arithmetic_expression . MINUS term
+
+    EQ              reduce using rule 26 (comparison_expression -> arithmetic_expression .)
+    NE              reduce using rule 26 (comparison_expression -> arithmetic_expression .)
+    LT              reduce using rule 26 (comparison_expression -> arithmetic_expression .)
+    GT              reduce using rule 26 (comparison_expression -> arithmetic_expression .)
+    LE              reduce using rule 26 (comparison_expression -> arithmetic_expression .)
+    GE              reduce using rule 26 (comparison_expression -> arithmetic_expression .)
+    AND             reduce using rule 26 (comparison_expression -> arithmetic_expression .)
+    OR              reduce using rule 26 (comparison_expression -> arithmetic_expression .)
+    SEMICOLON       reduce using rule 26 (comparison_expression -> arithmetic_expression .)
+    COMMA           reduce using rule 26 (comparison_expression -> arithmetic_expression .)
+    RPAREN          reduce using rule 26 (comparison_expression -> arithmetic_expression .)
+    PLUS            shift and go to state 73
+    MINUS           shift and go to state 74
+
+
+state 40
+
+    (33) arithmetic_expression -> term .
+    (37) term -> term . TIMES factor
+    (38) term -> term . DIVIDE factor
+    (39) term -> term . MODULO factor
+
+    PLUS            reduce using rule 33 (arithmetic_expression -> term .)
+    MINUS           reduce using rule 33 (arithmetic_expression -> term .)
+    EQ              reduce using rule 33 (arithmetic_expression -> term .)
+    NE              reduce using rule 33 (arithmetic_expression -> term .)
+    LT              reduce using rule 33 (arithmetic_expression -> term .)
+    GT              reduce using rule 33 (arithmetic_expression -> term .)
+    LE              reduce using rule 33 (arithmetic_expression -> term .)
+    GE              reduce using rule 33 (arithmetic_expression -> term .)
+    AND             reduce using rule 33 (arithmetic_expression -> term .)
+    OR              reduce using rule 33 (arithmetic_expression -> term .)
+    SEMICOLON       reduce using rule 33 (arithmetic_expression -> term .)
+    COMMA           reduce using rule 33 (arithmetic_expression -> term .)
+    RPAREN          reduce using rule 33 (arithmetic_expression -> term .)
+    TIMES           shift and go to state 75
+    DIVIDE          shift and go to state 76
+    MODULO          shift and go to state 77
+
+
+state 41
+
+    (41) factor -> PLUS . factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    factor                         shift and go to state 78
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 42
+
+    (42) factor -> MINUS . factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    factor                         shift and go to state 79
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 43
+
+    (36) term -> factor .
+
+    TIMES           reduce using rule 36 (term -> factor .)
+    DIVIDE          reduce using rule 36 (term -> factor .)
+    MODULO          reduce using rule 36 (term -> factor .)
+    PLUS            reduce using rule 36 (term -> factor .)
+    MINUS           reduce using rule 36 (term -> factor .)
+    EQ              reduce using rule 36 (term -> factor .)
+    NE              reduce using rule 36 (term -> factor .)
+    LT              reduce using rule 36 (term -> factor .)
+    GT              reduce using rule 36 (term -> factor .)
+    LE              reduce using rule 36 (term -> factor .)
+    GE              reduce using rule 36 (term -> factor .)
+    AND             reduce using rule 36 (term -> factor .)
+    OR              reduce using rule 36 (term -> factor .)
+    SEMICOLON       reduce using rule 36 (term -> factor .)
+    COMMA           reduce using rule 36 (term -> factor .)
+    RPAREN          reduce using rule 36 (term -> factor .)
+
+
+state 44
+
+    (40) factor -> primary .
+
+    TIMES           reduce using rule 40 (factor -> primary .)
+    DIVIDE          reduce using rule 40 (factor -> primary .)
+    MODULO          reduce using rule 40 (factor -> primary .)
+    PLUS            reduce using rule 40 (factor -> primary .)
+    MINUS           reduce using rule 40 (factor -> primary .)
+    EQ              reduce using rule 40 (factor -> primary .)
+    NE              reduce using rule 40 (factor -> primary .)
+    LT              reduce using rule 40 (factor -> primary .)
+    GT              reduce using rule 40 (factor -> primary .)
+    LE              reduce using rule 40 (factor -> primary .)
+    GE              reduce using rule 40 (factor -> primary .)
+    AND             reduce using rule 40 (factor -> primary .)
+    OR              reduce using rule 40 (factor -> primary .)
+    SEMICOLON       reduce using rule 40 (factor -> primary .)
+    COMMA           reduce using rule 40 (factor -> primary .)
+    RPAREN          reduce using rule 40 (factor -> primary .)
+
+
+state 45
+
+    (43) factor -> NOT . factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    factor                         shift and go to state 80
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 46
+
+    (44) primary -> ID .
+    (61) function_call -> ID . LPAREN argument_list RPAREN
+    (62) function_call -> ID . LPAREN RPAREN
+
+    TIMES           reduce using rule 44 (primary -> ID .)
+    DIVIDE          reduce using rule 44 (primary -> ID .)
+    MODULO          reduce using rule 44 (primary -> ID .)
+    PLUS            reduce using rule 44 (primary -> ID .)
+    MINUS           reduce using rule 44 (primary -> ID .)
+    EQ              reduce using rule 44 (primary -> ID .)
+    NE              reduce using rule 44 (primary -> ID .)
+    LT              reduce using rule 44 (primary -> ID .)
+    GT              reduce using rule 44 (primary -> ID .)
+    LE              reduce using rule 44 (primary -> ID .)
+    GE              reduce using rule 44 (primary -> ID .)
+    AND             reduce using rule 44 (primary -> ID .)
+    OR              reduce using rule 44 (primary -> ID .)
+    SEMICOLON       reduce using rule 44 (primary -> ID .)
+    COMMA           reduce using rule 44 (primary -> ID .)
+    RPAREN          reduce using rule 44 (primary -> ID .)
+    LPAREN          shift and go to state 26
+
+
+state 47
+
+    (45) primary -> INTEGER_CONST .
+
+    TIMES           reduce using rule 45 (primary -> INTEGER_CONST .)
+    DIVIDE          reduce using rule 45 (primary -> INTEGER_CONST .)
+    MODULO          reduce using rule 45 (primary -> INTEGER_CONST .)
+    PLUS            reduce using rule 45 (primary -> INTEGER_CONST .)
+    MINUS           reduce using rule 45 (primary -> INTEGER_CONST .)
+    EQ              reduce using rule 45 (primary -> INTEGER_CONST .)
+    NE              reduce using rule 45 (primary -> INTEGER_CONST .)
+    LT              reduce using rule 45 (primary -> INTEGER_CONST .)
+    GT              reduce using rule 45 (primary -> INTEGER_CONST .)
+    LE              reduce using rule 45 (primary -> INTEGER_CONST .)
+    GE              reduce using rule 45 (primary -> INTEGER_CONST .)
+    AND             reduce using rule 45 (primary -> INTEGER_CONST .)
+    OR              reduce using rule 45 (primary -> INTEGER_CONST .)
+    SEMICOLON       reduce using rule 45 (primary -> INTEGER_CONST .)
+    COMMA           reduce using rule 45 (primary -> INTEGER_CONST .)
+    RPAREN          reduce using rule 45 (primary -> INTEGER_CONST .)
+
+
+state 48
+
+    (46) primary -> FLOAT_CONST .
+
+    TIMES           reduce using rule 46 (primary -> FLOAT_CONST .)
+    DIVIDE          reduce using rule 46 (primary -> FLOAT_CONST .)
+    MODULO          reduce using rule 46 (primary -> FLOAT_CONST .)
+    PLUS            reduce using rule 46 (primary -> FLOAT_CONST .)
+    MINUS           reduce using rule 46 (primary -> FLOAT_CONST .)
+    EQ              reduce using rule 46 (primary -> FLOAT_CONST .)
+    NE              reduce using rule 46 (primary -> FLOAT_CONST .)
+    LT              reduce using rule 46 (primary -> FLOAT_CONST .)
+    GT              reduce using rule 46 (primary -> FLOAT_CONST .)
+    LE              reduce using rule 46 (primary -> FLOAT_CONST .)
+    GE              reduce using rule 46 (primary -> FLOAT_CONST .)
+    AND             reduce using rule 46 (primary -> FLOAT_CONST .)
+    OR              reduce using rule 46 (primary -> FLOAT_CONST .)
+    SEMICOLON       reduce using rule 46 (primary -> FLOAT_CONST .)
+    COMMA           reduce using rule 46 (primary -> FLOAT_CONST .)
+    RPAREN          reduce using rule 46 (primary -> FLOAT_CONST .)
+
+
+state 49
+
+    (47) primary -> STRING_CONST .
+
+    TIMES           reduce using rule 47 (primary -> STRING_CONST .)
+    DIVIDE          reduce using rule 47 (primary -> STRING_CONST .)
+    MODULO          reduce using rule 47 (primary -> STRING_CONST .)
+    PLUS            reduce using rule 47 (primary -> STRING_CONST .)
+    MINUS           reduce using rule 47 (primary -> STRING_CONST .)
+    EQ              reduce using rule 47 (primary -> STRING_CONST .)
+    NE              reduce using rule 47 (primary -> STRING_CONST .)
+    LT              reduce using rule 47 (primary -> STRING_CONST .)
+    GT              reduce using rule 47 (primary -> STRING_CONST .)
+    LE              reduce using rule 47 (primary -> STRING_CONST .)
+    GE              reduce using rule 47 (primary -> STRING_CONST .)
+    AND             reduce using rule 47 (primary -> STRING_CONST .)
+    OR              reduce using rule 47 (primary -> STRING_CONST .)
+    SEMICOLON       reduce using rule 47 (primary -> STRING_CONST .)
+    COMMA           reduce using rule 47 (primary -> STRING_CONST .)
+    RPAREN          reduce using rule 47 (primary -> STRING_CONST .)
+
+
+state 50
+
+    (48) primary -> TRUE .
+
+    TIMES           reduce using rule 48 (primary -> TRUE .)
+    DIVIDE          reduce using rule 48 (primary -> TRUE .)
+    MODULO          reduce using rule 48 (primary -> TRUE .)
+    PLUS            reduce using rule 48 (primary -> TRUE .)
+    MINUS           reduce using rule 48 (primary -> TRUE .)
+    EQ              reduce using rule 48 (primary -> TRUE .)
+    NE              reduce using rule 48 (primary -> TRUE .)
+    LT              reduce using rule 48 (primary -> TRUE .)
+    GT              reduce using rule 48 (primary -> TRUE .)
+    LE              reduce using rule 48 (primary -> TRUE .)
+    GE              reduce using rule 48 (primary -> TRUE .)
+    AND             reduce using rule 48 (primary -> TRUE .)
+    OR              reduce using rule 48 (primary -> TRUE .)
+    SEMICOLON       reduce using rule 48 (primary -> TRUE .)
+    COMMA           reduce using rule 48 (primary -> TRUE .)
+    RPAREN          reduce using rule 48 (primary -> TRUE .)
+
+
+state 51
+
+    (49) primary -> FALSE .
+
+    TIMES           reduce using rule 49 (primary -> FALSE .)
+    DIVIDE          reduce using rule 49 (primary -> FALSE .)
+    MODULO          reduce using rule 49 (primary -> FALSE .)
+    PLUS            reduce using rule 49 (primary -> FALSE .)
+    MINUS           reduce using rule 49 (primary -> FALSE .)
+    EQ              reduce using rule 49 (primary -> FALSE .)
+    NE              reduce using rule 49 (primary -> FALSE .)
+    LT              reduce using rule 49 (primary -> FALSE .)
+    GT              reduce using rule 49 (primary -> FALSE .)
+    LE              reduce using rule 49 (primary -> FALSE .)
+    GE              reduce using rule 49 (primary -> FALSE .)
+    AND             reduce using rule 49 (primary -> FALSE .)
+    OR              reduce using rule 49 (primary -> FALSE .)
+    SEMICOLON       reduce using rule 49 (primary -> FALSE .)
+    COMMA           reduce using rule 49 (primary -> FALSE .)
+    RPAREN          reduce using rule 49 (primary -> FALSE .)
+
+
+state 52
+
+    (50) primary -> LPAREN . expression RPAREN
+    (22) expression -> . logical_expression
+    (23) logical_expression -> . comparison_expression
+    (24) logical_expression -> . logical_expression AND comparison_expression
+    (25) logical_expression -> . logical_expression OR comparison_expression
+    (26) comparison_expression -> . arithmetic_expression
+    (27) comparison_expression -> . comparison_expression EQ arithmetic_expression
+    (28) comparison_expression -> . comparison_expression NE arithmetic_expression
+    (29) comparison_expression -> . comparison_expression LT arithmetic_expression
+    (30) comparison_expression -> . comparison_expression GT arithmetic_expression
+    (31) comparison_expression -> . comparison_expression LE arithmetic_expression
+    (32) comparison_expression -> . comparison_expression GE arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    expression                     shift and go to state 81
+    logical_expression             shift and go to state 37
+    comparison_expression          shift and go to state 38
+    arithmetic_expression          shift and go to state 39
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 53
+
+    (51) primary -> function_call .
+
+    TIMES           reduce using rule 51 (primary -> function_call .)
+    DIVIDE          reduce using rule 51 (primary -> function_call .)
+    MODULO          reduce using rule 51 (primary -> function_call .)
+    PLUS            reduce using rule 51 (primary -> function_call .)
+    MINUS           reduce using rule 51 (primary -> function_call .)
+    EQ              reduce using rule 51 (primary -> function_call .)
+    NE              reduce using rule 51 (primary -> function_call .)
+    LT              reduce using rule 51 (primary -> function_call .)
+    GT              reduce using rule 51 (primary -> function_call .)
+    LE              reduce using rule 51 (primary -> function_call .)
+    GE              reduce using rule 51 (primary -> function_call .)
+    AND             reduce using rule 51 (primary -> function_call .)
+    OR              reduce using rule 51 (primary -> function_call .)
+    SEMICOLON       reduce using rule 51 (primary -> function_call .)
+    COMMA           reduce using rule 51 (primary -> function_call .)
+    RPAREN          reduce using rule 51 (primary -> function_call .)
+
+
+state 54
+
+    (67) print_statement -> PRINT LPAREN . expression RPAREN SEMICOLON
+    (22) expression -> . logical_expression
+    (23) logical_expression -> . comparison_expression
+    (24) logical_expression -> . logical_expression AND comparison_expression
+    (25) logical_expression -> . logical_expression OR comparison_expression
+    (26) comparison_expression -> . arithmetic_expression
+    (27) comparison_expression -> . comparison_expression EQ arithmetic_expression
+    (28) comparison_expression -> . comparison_expression NE arithmetic_expression
+    (29) comparison_expression -> . comparison_expression LT arithmetic_expression
+    (30) comparison_expression -> . comparison_expression GT arithmetic_expression
+    (31) comparison_expression -> . comparison_expression LE arithmetic_expression
+    (32) comparison_expression -> . comparison_expression GE arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    expression                     shift and go to state 82
+    logical_expression             shift and go to state 37
+    comparison_expression          shift and go to state 38
+    arithmetic_expression          shift and go to state 39
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 55
+
+    (21) assignment -> ID ASSIGN expression . SEMICOLON
+
+    SEMICOLON       shift and go to state 83
+
+
+state 56
+
+    (61) function_call -> ID LPAREN argument_list . RPAREN
+
+    RPAREN          shift and go to state 84
+
+
+state 57
+
+    (62) function_call -> ID LPAREN RPAREN .
+
+    SEMICOLON       reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    TIMES           reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    DIVIDE          reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    MODULO          reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    PLUS            reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    MINUS           reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    EQ              reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    NE              reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    LT              reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    GT              reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    LE              reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    GE              reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    AND             reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    OR              reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    COMMA           reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+    RPAREN          reduce using rule 62 (function_call -> ID LPAREN RPAREN .)
+
+
+state 58
+
+    (63) argument_list -> expression .
+    (64) argument_list -> expression . COMMA argument_list
+
+    RPAREN          reduce using rule 63 (argument_list -> expression .)
+    COMMA           shift and go to state 85
+
+
+state 59
+
+    (14) var_declaration -> VAR ID COLON . type SEMICOLON
+    (15) var_declaration -> VAR ID COLON . type ASSIGN expression SEMICOLON
+    (16) type -> . INTEGER
+    (17) type -> . FLOAT
+    (18) type -> . STRING
+    (19) type -> . BOOLEAN
+    (20) type -> . VOID
+
+    INTEGER         shift and go to state 87
+    FLOAT           shift and go to state 88
+    STRING          shift and go to state 89
+    BOOLEAN         shift and go to state 90
+    VOID            shift and go to state 91
+
+    type                           shift and go to state 86
+
+state 60
+
+    (52) if_statement -> IF LPAREN expression . RPAREN LBRACE block RBRACE
+    (53) if_statement -> IF LPAREN expression . RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE
+
+    RPAREN          shift and go to state 92
+
+
+state 61
+
+    (54) while_statement -> WHILE LPAREN expression . RPAREN LBRACE block RBRACE
+
+    RPAREN          shift and go to state 93
+
+
+state 62
+
+    (55) for_statement -> FOR LPAREN var_declaration . expression SEMICOLON assignment RPAREN LBRACE block RBRACE
+    (22) expression -> . logical_expression
+    (23) logical_expression -> . comparison_expression
+    (24) logical_expression -> . logical_expression AND comparison_expression
+    (25) logical_expression -> . logical_expression OR comparison_expression
+    (26) comparison_expression -> . arithmetic_expression
+    (27) comparison_expression -> . comparison_expression EQ arithmetic_expression
+    (28) comparison_expression -> . comparison_expression NE arithmetic_expression
+    (29) comparison_expression -> . comparison_expression LT arithmetic_expression
+    (30) comparison_expression -> . comparison_expression GT arithmetic_expression
+    (31) comparison_expression -> . comparison_expression LE arithmetic_expression
+    (32) comparison_expression -> . comparison_expression GE arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    expression                     shift and go to state 94
+    logical_expression             shift and go to state 37
+    comparison_expression          shift and go to state 38
+    arithmetic_expression          shift and go to state 39
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 63
+
+    (56) function_declaration -> FUNCTION ID LPAREN . parameter_list RPAREN COLON type LBRACE block RBRACE
+    (57) function_declaration -> FUNCTION ID LPAREN . RPAREN COLON type LBRACE block RBRACE
+    (58) parameter_list -> . parameter
+    (59) parameter_list -> . parameter COMMA parameter_list
+    (60) parameter -> . ID COLON type
+
+    RPAREN          shift and go to state 97
+    ID              shift and go to state 95
+
+    parameter_list                 shift and go to state 96
+    parameter                      shift and go to state 98
+
+state 64
+
+    (65) return_statement -> RETURN expression SEMICOLON .
+
+    VAR             reduce using rule 65 (return_statement -> RETURN expression SEMICOLON .)
+    ID              reduce using rule 65 (return_statement -> RETURN expression SEMICOLON .)
+    IF              reduce using rule 65 (return_statement -> RETURN expression SEMICOLON .)
+    WHILE           reduce using rule 65 (return_statement -> RETURN expression SEMICOLON .)
+    FOR             reduce using rule 65 (return_statement -> RETURN expression SEMICOLON .)
+    FUNCTION        reduce using rule 65 (return_statement -> RETURN expression SEMICOLON .)
+    RETURN          reduce using rule 65 (return_statement -> RETURN expression SEMICOLON .)
+    PRINT           reduce using rule 65 (return_statement -> RETURN expression SEMICOLON .)
+    RBRACE          reduce using rule 65 (return_statement -> RETURN expression SEMICOLON .)
+
+
+state 65
+
+    (24) logical_expression -> logical_expression AND . comparison_expression
+    (26) comparison_expression -> . arithmetic_expression
+    (27) comparison_expression -> . comparison_expression EQ arithmetic_expression
+    (28) comparison_expression -> . comparison_expression NE arithmetic_expression
+    (29) comparison_expression -> . comparison_expression LT arithmetic_expression
+    (30) comparison_expression -> . comparison_expression GT arithmetic_expression
+    (31) comparison_expression -> . comparison_expression LE arithmetic_expression
+    (32) comparison_expression -> . comparison_expression GE arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    comparison_expression          shift and go to state 99
+    arithmetic_expression          shift and go to state 39
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 66
+
+    (25) logical_expression -> logical_expression OR . comparison_expression
+    (26) comparison_expression -> . arithmetic_expression
+    (27) comparison_expression -> . comparison_expression EQ arithmetic_expression
+    (28) comparison_expression -> . comparison_expression NE arithmetic_expression
+    (29) comparison_expression -> . comparison_expression LT arithmetic_expression
+    (30) comparison_expression -> . comparison_expression GT arithmetic_expression
+    (31) comparison_expression -> . comparison_expression LE arithmetic_expression
+    (32) comparison_expression -> . comparison_expression GE arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    comparison_expression          shift and go to state 100
+    arithmetic_expression          shift and go to state 39
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 67
+
+    (27) comparison_expression -> comparison_expression EQ . arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    arithmetic_expression          shift and go to state 101
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 68
+
+    (28) comparison_expression -> comparison_expression NE . arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    arithmetic_expression          shift and go to state 102
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 69
+
+    (29) comparison_expression -> comparison_expression LT . arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    arithmetic_expression          shift and go to state 103
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 70
+
+    (30) comparison_expression -> comparison_expression GT . arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    arithmetic_expression          shift and go to state 104
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 71
+
+    (31) comparison_expression -> comparison_expression LE . arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    arithmetic_expression          shift and go to state 105
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 72
+
+    (32) comparison_expression -> comparison_expression GE . arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    arithmetic_expression          shift and go to state 106
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 73
+
+    (34) arithmetic_expression -> arithmetic_expression PLUS . term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    term                           shift and go to state 107
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 74
+
+    (35) arithmetic_expression -> arithmetic_expression MINUS . term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    term                           shift and go to state 108
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 75
+
+    (37) term -> term TIMES . factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    factor                         shift and go to state 109
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 76
+
+    (38) term -> term DIVIDE . factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    factor                         shift and go to state 110
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 77
+
+    (39) term -> term MODULO . factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    factor                         shift and go to state 111
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 78
+
+    (41) factor -> PLUS factor .
+
+    TIMES           reduce using rule 41 (factor -> PLUS factor .)
+    DIVIDE          reduce using rule 41 (factor -> PLUS factor .)
+    MODULO          reduce using rule 41 (factor -> PLUS factor .)
+    PLUS            reduce using rule 41 (factor -> PLUS factor .)
+    MINUS           reduce using rule 41 (factor -> PLUS factor .)
+    EQ              reduce using rule 41 (factor -> PLUS factor .)
+    NE              reduce using rule 41 (factor -> PLUS factor .)
+    LT              reduce using rule 41 (factor -> PLUS factor .)
+    GT              reduce using rule 41 (factor -> PLUS factor .)
+    LE              reduce using rule 41 (factor -> PLUS factor .)
+    GE              reduce using rule 41 (factor -> PLUS factor .)
+    AND             reduce using rule 41 (factor -> PLUS factor .)
+    OR              reduce using rule 41 (factor -> PLUS factor .)
+    SEMICOLON       reduce using rule 41 (factor -> PLUS factor .)
+    COMMA           reduce using rule 41 (factor -> PLUS factor .)
+    RPAREN          reduce using rule 41 (factor -> PLUS factor .)
+
+
+state 79
+
+    (42) factor -> MINUS factor .
+
+    TIMES           reduce using rule 42 (factor -> MINUS factor .)
+    DIVIDE          reduce using rule 42 (factor -> MINUS factor .)
+    MODULO          reduce using rule 42 (factor -> MINUS factor .)
+    PLUS            reduce using rule 42 (factor -> MINUS factor .)
+    MINUS           reduce using rule 42 (factor -> MINUS factor .)
+    EQ              reduce using rule 42 (factor -> MINUS factor .)
+    NE              reduce using rule 42 (factor -> MINUS factor .)
+    LT              reduce using rule 42 (factor -> MINUS factor .)
+    GT              reduce using rule 42 (factor -> MINUS factor .)
+    LE              reduce using rule 42 (factor -> MINUS factor .)
+    GE              reduce using rule 42 (factor -> MINUS factor .)
+    AND             reduce using rule 42 (factor -> MINUS factor .)
+    OR              reduce using rule 42 (factor -> MINUS factor .)
+    SEMICOLON       reduce using rule 42 (factor -> MINUS factor .)
+    COMMA           reduce using rule 42 (factor -> MINUS factor .)
+    RPAREN          reduce using rule 42 (factor -> MINUS factor .)
+
+
+state 80
+
+    (43) factor -> NOT factor .
+
+    TIMES           reduce using rule 43 (factor -> NOT factor .)
+    DIVIDE          reduce using rule 43 (factor -> NOT factor .)
+    MODULO          reduce using rule 43 (factor -> NOT factor .)
+    PLUS            reduce using rule 43 (factor -> NOT factor .)
+    MINUS           reduce using rule 43 (factor -> NOT factor .)
+    EQ              reduce using rule 43 (factor -> NOT factor .)
+    NE              reduce using rule 43 (factor -> NOT factor .)
+    LT              reduce using rule 43 (factor -> NOT factor .)
+    GT              reduce using rule 43 (factor -> NOT factor .)
+    LE              reduce using rule 43 (factor -> NOT factor .)
+    GE              reduce using rule 43 (factor -> NOT factor .)
+    AND             reduce using rule 43 (factor -> NOT factor .)
+    OR              reduce using rule 43 (factor -> NOT factor .)
+    SEMICOLON       reduce using rule 43 (factor -> NOT factor .)
+    COMMA           reduce using rule 43 (factor -> NOT factor .)
+    RPAREN          reduce using rule 43 (factor -> NOT factor .)
+
+
+state 81
+
+    (50) primary -> LPAREN expression . RPAREN
+
+    RPAREN          shift and go to state 112
+
+
+state 82
+
+    (67) print_statement -> PRINT LPAREN expression . RPAREN SEMICOLON
+
+    RPAREN          shift and go to state 113
+
+
+state 83
+
+    (21) assignment -> ID ASSIGN expression SEMICOLON .
+
+    VAR             reduce using rule 21 (assignment -> ID ASSIGN expression SEMICOLON .)
+    ID              reduce using rule 21 (assignment -> ID ASSIGN expression SEMICOLON .)
+    IF              reduce using rule 21 (assignment -> ID ASSIGN expression SEMICOLON .)
+    WHILE           reduce using rule 21 (assignment -> ID ASSIGN expression SEMICOLON .)
+    FOR             reduce using rule 21 (assignment -> ID ASSIGN expression SEMICOLON .)
+    FUNCTION        reduce using rule 21 (assignment -> ID ASSIGN expression SEMICOLON .)
+    RETURN          reduce using rule 21 (assignment -> ID ASSIGN expression SEMICOLON .)
+    PRINT           reduce using rule 21 (assignment -> ID ASSIGN expression SEMICOLON .)
+    RBRACE          reduce using rule 21 (assignment -> ID ASSIGN expression SEMICOLON .)
+    RPAREN          reduce using rule 21 (assignment -> ID ASSIGN expression SEMICOLON .)
+
+
+state 84
+
+    (61) function_call -> ID LPAREN argument_list RPAREN .
+
+    SEMICOLON       reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    TIMES           reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    DIVIDE          reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    MODULO          reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    PLUS            reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    MINUS           reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    EQ              reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    NE              reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    LT              reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    GT              reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    LE              reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    GE              reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    AND             reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    OR              reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    COMMA           reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+    RPAREN          reduce using rule 61 (function_call -> ID LPAREN argument_list RPAREN .)
+
+
+state 85
+
+    (64) argument_list -> expression COMMA . argument_list
+    (63) argument_list -> . expression
+    (64) argument_list -> . expression COMMA argument_list
+    (22) expression -> . logical_expression
+    (23) logical_expression -> . comparison_expression
+    (24) logical_expression -> . logical_expression AND comparison_expression
+    (25) logical_expression -> . logical_expression OR comparison_expression
+    (26) comparison_expression -> . arithmetic_expression
+    (27) comparison_expression -> . comparison_expression EQ arithmetic_expression
+    (28) comparison_expression -> . comparison_expression NE arithmetic_expression
+    (29) comparison_expression -> . comparison_expression LT arithmetic_expression
+    (30) comparison_expression -> . comparison_expression GT arithmetic_expression
+    (31) comparison_expression -> . comparison_expression LE arithmetic_expression
+    (32) comparison_expression -> . comparison_expression GE arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    expression                     shift and go to state 58
+    argument_list                  shift and go to state 114
+    logical_expression             shift and go to state 37
+    comparison_expression          shift and go to state 38
+    arithmetic_expression          shift and go to state 39
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 86
+
+    (14) var_declaration -> VAR ID COLON type . SEMICOLON
+    (15) var_declaration -> VAR ID COLON type . ASSIGN expression SEMICOLON
+
+    SEMICOLON       shift and go to state 115
+    ASSIGN          shift and go to state 116
+
+
+state 87
+
+    (16) type -> INTEGER .
+
+    SEMICOLON       reduce using rule 16 (type -> INTEGER .)
+    ASSIGN          reduce using rule 16 (type -> INTEGER .)
+    COMMA           reduce using rule 16 (type -> INTEGER .)
+    RPAREN          reduce using rule 16 (type -> INTEGER .)
+    LBRACE          reduce using rule 16 (type -> INTEGER .)
+
+
+state 88
+
+    (17) type -> FLOAT .
+
+    SEMICOLON       reduce using rule 17 (type -> FLOAT .)
+    ASSIGN          reduce using rule 17 (type -> FLOAT .)
+    COMMA           reduce using rule 17 (type -> FLOAT .)
+    RPAREN          reduce using rule 17 (type -> FLOAT .)
+    LBRACE          reduce using rule 17 (type -> FLOAT .)
+
+
+state 89
+
+    (18) type -> STRING .
+
+    SEMICOLON       reduce using rule 18 (type -> STRING .)
+    ASSIGN          reduce using rule 18 (type -> STRING .)
+    COMMA           reduce using rule 18 (type -> STRING .)
+    RPAREN          reduce using rule 18 (type -> STRING .)
+    LBRACE          reduce using rule 18 (type -> STRING .)
+
+
+state 90
+
+    (19) type -> BOOLEAN .
+
+    SEMICOLON       reduce using rule 19 (type -> BOOLEAN .)
+    ASSIGN          reduce using rule 19 (type -> BOOLEAN .)
+    COMMA           reduce using rule 19 (type -> BOOLEAN .)
+    RPAREN          reduce using rule 19 (type -> BOOLEAN .)
+    LBRACE          reduce using rule 19 (type -> BOOLEAN .)
+
+
+state 91
+
+    (20) type -> VOID .
+
+    SEMICOLON       reduce using rule 20 (type -> VOID .)
+    ASSIGN          reduce using rule 20 (type -> VOID .)
+    COMMA           reduce using rule 20 (type -> VOID .)
+    RPAREN          reduce using rule 20 (type -> VOID .)
+    LBRACE          reduce using rule 20 (type -> VOID .)
+
+
+state 92
+
+    (52) if_statement -> IF LPAREN expression RPAREN . LBRACE block RBRACE
+    (53) if_statement -> IF LPAREN expression RPAREN . LBRACE block RBRACE ELSE LBRACE block RBRACE
+
+    LBRACE          shift and go to state 117
+
+
+state 93
+
+    (54) while_statement -> WHILE LPAREN expression RPAREN . LBRACE block RBRACE
+
+    LBRACE          shift and go to state 118
+
+
+state 94
+
+    (55) for_statement -> FOR LPAREN var_declaration expression . SEMICOLON assignment RPAREN LBRACE block RBRACE
+
+    SEMICOLON       shift and go to state 119
+
+
+state 95
+
+    (60) parameter -> ID . COLON type
+
+    COLON           shift and go to state 120
+
+
+state 96
+
+    (56) function_declaration -> FUNCTION ID LPAREN parameter_list . RPAREN COLON type LBRACE block RBRACE
+
+    RPAREN          shift and go to state 121
+
+
+state 97
+
+    (57) function_declaration -> FUNCTION ID LPAREN RPAREN . COLON type LBRACE block RBRACE
+
+    COLON           shift and go to state 122
+
+
+state 98
+
+    (58) parameter_list -> parameter .
+    (59) parameter_list -> parameter . COMMA parameter_list
+
+    RPAREN          reduce using rule 58 (parameter_list -> parameter .)
+    COMMA           shift and go to state 123
+
+
+state 99
+
+    (24) logical_expression -> logical_expression AND comparison_expression .
+    (27) comparison_expression -> comparison_expression . EQ arithmetic_expression
+    (28) comparison_expression -> comparison_expression . NE arithmetic_expression
+    (29) comparison_expression -> comparison_expression . LT arithmetic_expression
+    (30) comparison_expression -> comparison_expression . GT arithmetic_expression
+    (31) comparison_expression -> comparison_expression . LE arithmetic_expression
+    (32) comparison_expression -> comparison_expression . GE arithmetic_expression
+
+    AND             reduce using rule 24 (logical_expression -> logical_expression AND comparison_expression .)
+    OR              reduce using rule 24 (logical_expression -> logical_expression AND comparison_expression .)
+    SEMICOLON       reduce using rule 24 (logical_expression -> logical_expression AND comparison_expression .)
+    COMMA           reduce using rule 24 (logical_expression -> logical_expression AND comparison_expression .)
+    RPAREN          reduce using rule 24 (logical_expression -> logical_expression AND comparison_expression .)
+    EQ              shift and go to state 67
+    NE              shift and go to state 68
+    LT              shift and go to state 69
+    GT              shift and go to state 70
+    LE              shift and go to state 71
+    GE              shift and go to state 72
+
+
+state 100
+
+    (25) logical_expression -> logical_expression OR comparison_expression .
+    (27) comparison_expression -> comparison_expression . EQ arithmetic_expression
+    (28) comparison_expression -> comparison_expression . NE arithmetic_expression
+    (29) comparison_expression -> comparison_expression . LT arithmetic_expression
+    (30) comparison_expression -> comparison_expression . GT arithmetic_expression
+    (31) comparison_expression -> comparison_expression . LE arithmetic_expression
+    (32) comparison_expression -> comparison_expression . GE arithmetic_expression
+
+    AND             reduce using rule 25 (logical_expression -> logical_expression OR comparison_expression .)
+    OR              reduce using rule 25 (logical_expression -> logical_expression OR comparison_expression .)
+    SEMICOLON       reduce using rule 25 (logical_expression -> logical_expression OR comparison_expression .)
+    COMMA           reduce using rule 25 (logical_expression -> logical_expression OR comparison_expression .)
+    RPAREN          reduce using rule 25 (logical_expression -> logical_expression OR comparison_expression .)
+    EQ              shift and go to state 67
+    NE              shift and go to state 68
+    LT              shift and go to state 69
+    GT              shift and go to state 70
+    LE              shift and go to state 71
+    GE              shift and go to state 72
+
+
+state 101
+
+    (27) comparison_expression -> comparison_expression EQ arithmetic_expression .
+    (34) arithmetic_expression -> arithmetic_expression . PLUS term
+    (35) arithmetic_expression -> arithmetic_expression . MINUS term
+
+    EQ              reduce using rule 27 (comparison_expression -> comparison_expression EQ arithmetic_expression .)
+    NE              reduce using rule 27 (comparison_expression -> comparison_expression EQ arithmetic_expression .)
+    LT              reduce using rule 27 (comparison_expression -> comparison_expression EQ arithmetic_expression .)
+    GT              reduce using rule 27 (comparison_expression -> comparison_expression EQ arithmetic_expression .)
+    LE              reduce using rule 27 (comparison_expression -> comparison_expression EQ arithmetic_expression .)
+    GE              reduce using rule 27 (comparison_expression -> comparison_expression EQ arithmetic_expression .)
+    AND             reduce using rule 27 (comparison_expression -> comparison_expression EQ arithmetic_expression .)
+    OR              reduce using rule 27 (comparison_expression -> comparison_expression EQ arithmetic_expression .)
+    SEMICOLON       reduce using rule 27 (comparison_expression -> comparison_expression EQ arithmetic_expression .)
+    COMMA           reduce using rule 27 (comparison_expression -> comparison_expression EQ arithmetic_expression .)
+    RPAREN          reduce using rule 27 (comparison_expression -> comparison_expression EQ arithmetic_expression .)
+    PLUS            shift and go to state 73
+    MINUS           shift and go to state 74
+
+
+state 102
+
+    (28) comparison_expression -> comparison_expression NE arithmetic_expression .
+    (34) arithmetic_expression -> arithmetic_expression . PLUS term
+    (35) arithmetic_expression -> arithmetic_expression . MINUS term
+
+    EQ              reduce using rule 28 (comparison_expression -> comparison_expression NE arithmetic_expression .)
+    NE              reduce using rule 28 (comparison_expression -> comparison_expression NE arithmetic_expression .)
+    LT              reduce using rule 28 (comparison_expression -> comparison_expression NE arithmetic_expression .)
+    GT              reduce using rule 28 (comparison_expression -> comparison_expression NE arithmetic_expression .)
+    LE              reduce using rule 28 (comparison_expression -> comparison_expression NE arithmetic_expression .)
+    GE              reduce using rule 28 (comparison_expression -> comparison_expression NE arithmetic_expression .)
+    AND             reduce using rule 28 (comparison_expression -> comparison_expression NE arithmetic_expression .)
+    OR              reduce using rule 28 (comparison_expression -> comparison_expression NE arithmetic_expression .)
+    SEMICOLON       reduce using rule 28 (comparison_expression -> comparison_expression NE arithmetic_expression .)
+    COMMA           reduce using rule 28 (comparison_expression -> comparison_expression NE arithmetic_expression .)
+    RPAREN          reduce using rule 28 (comparison_expression -> comparison_expression NE arithmetic_expression .)
+    PLUS            shift and go to state 73
+    MINUS           shift and go to state 74
+
+
+state 103
+
+    (29) comparison_expression -> comparison_expression LT arithmetic_expression .
+    (34) arithmetic_expression -> arithmetic_expression . PLUS term
+    (35) arithmetic_expression -> arithmetic_expression . MINUS term
+
+    EQ              reduce using rule 29 (comparison_expression -> comparison_expression LT arithmetic_expression .)
+    NE              reduce using rule 29 (comparison_expression -> comparison_expression LT arithmetic_expression .)
+    LT              reduce using rule 29 (comparison_expression -> comparison_expression LT arithmetic_expression .)
+    GT              reduce using rule 29 (comparison_expression -> comparison_expression LT arithmetic_expression .)
+    LE              reduce using rule 29 (comparison_expression -> comparison_expression LT arithmetic_expression .)
+    GE              reduce using rule 29 (comparison_expression -> comparison_expression LT arithmetic_expression .)
+    AND             reduce using rule 29 (comparison_expression -> comparison_expression LT arithmetic_expression .)
+    OR              reduce using rule 29 (comparison_expression -> comparison_expression LT arithmetic_expression .)
+    SEMICOLON       reduce using rule 29 (comparison_expression -> comparison_expression LT arithmetic_expression .)
+    COMMA           reduce using rule 29 (comparison_expression -> comparison_expression LT arithmetic_expression .)
+    RPAREN          reduce using rule 29 (comparison_expression -> comparison_expression LT arithmetic_expression .)
+    PLUS            shift and go to state 73
+    MINUS           shift and go to state 74
+
+
+state 104
+
+    (30) comparison_expression -> comparison_expression GT arithmetic_expression .
+    (34) arithmetic_expression -> arithmetic_expression . PLUS term
+    (35) arithmetic_expression -> arithmetic_expression . MINUS term
+
+    EQ              reduce using rule 30 (comparison_expression -> comparison_expression GT arithmetic_expression .)
+    NE              reduce using rule 30 (comparison_expression -> comparison_expression GT arithmetic_expression .)
+    LT              reduce using rule 30 (comparison_expression -> comparison_expression GT arithmetic_expression .)
+    GT              reduce using rule 30 (comparison_expression -> comparison_expression GT arithmetic_expression .)
+    LE              reduce using rule 30 (comparison_expression -> comparison_expression GT arithmetic_expression .)
+    GE              reduce using rule 30 (comparison_expression -> comparison_expression GT arithmetic_expression .)
+    AND             reduce using rule 30 (comparison_expression -> comparison_expression GT arithmetic_expression .)
+    OR              reduce using rule 30 (comparison_expression -> comparison_expression GT arithmetic_expression .)
+    SEMICOLON       reduce using rule 30 (comparison_expression -> comparison_expression GT arithmetic_expression .)
+    COMMA           reduce using rule 30 (comparison_expression -> comparison_expression GT arithmetic_expression .)
+    RPAREN          reduce using rule 30 (comparison_expression -> comparison_expression GT arithmetic_expression .)
+    PLUS            shift and go to state 73
+    MINUS           shift and go to state 74
+
+
+state 105
+
+    (31) comparison_expression -> comparison_expression LE arithmetic_expression .
+    (34) arithmetic_expression -> arithmetic_expression . PLUS term
+    (35) arithmetic_expression -> arithmetic_expression . MINUS term
+
+    EQ              reduce using rule 31 (comparison_expression -> comparison_expression LE arithmetic_expression .)
+    NE              reduce using rule 31 (comparison_expression -> comparison_expression LE arithmetic_expression .)
+    LT              reduce using rule 31 (comparison_expression -> comparison_expression LE arithmetic_expression .)
+    GT              reduce using rule 31 (comparison_expression -> comparison_expression LE arithmetic_expression .)
+    LE              reduce using rule 31 (comparison_expression -> comparison_expression LE arithmetic_expression .)
+    GE              reduce using rule 31 (comparison_expression -> comparison_expression LE arithmetic_expression .)
+    AND             reduce using rule 31 (comparison_expression -> comparison_expression LE arithmetic_expression .)
+    OR              reduce using rule 31 (comparison_expression -> comparison_expression LE arithmetic_expression .)
+    SEMICOLON       reduce using rule 31 (comparison_expression -> comparison_expression LE arithmetic_expression .)
+    COMMA           reduce using rule 31 (comparison_expression -> comparison_expression LE arithmetic_expression .)
+    RPAREN          reduce using rule 31 (comparison_expression -> comparison_expression LE arithmetic_expression .)
+    PLUS            shift and go to state 73
+    MINUS           shift and go to state 74
+
+
+state 106
+
+    (32) comparison_expression -> comparison_expression GE arithmetic_expression .
+    (34) arithmetic_expression -> arithmetic_expression . PLUS term
+    (35) arithmetic_expression -> arithmetic_expression . MINUS term
+
+    EQ              reduce using rule 32 (comparison_expression -> comparison_expression GE arithmetic_expression .)
+    NE              reduce using rule 32 (comparison_expression -> comparison_expression GE arithmetic_expression .)
+    LT              reduce using rule 32 (comparison_expression -> comparison_expression GE arithmetic_expression .)
+    GT              reduce using rule 32 (comparison_expression -> comparison_expression GE arithmetic_expression .)
+    LE              reduce using rule 32 (comparison_expression -> comparison_expression GE arithmetic_expression .)
+    GE              reduce using rule 32 (comparison_expression -> comparison_expression GE arithmetic_expression .)
+    AND             reduce using rule 32 (comparison_expression -> comparison_expression GE arithmetic_expression .)
+    OR              reduce using rule 32 (comparison_expression -> comparison_expression GE arithmetic_expression .)
+    SEMICOLON       reduce using rule 32 (comparison_expression -> comparison_expression GE arithmetic_expression .)
+    COMMA           reduce using rule 32 (comparison_expression -> comparison_expression GE arithmetic_expression .)
+    RPAREN          reduce using rule 32 (comparison_expression -> comparison_expression GE arithmetic_expression .)
+    PLUS            shift and go to state 73
+    MINUS           shift and go to state 74
+
+
+state 107
+
+    (34) arithmetic_expression -> arithmetic_expression PLUS term .
+    (37) term -> term . TIMES factor
+    (38) term -> term . DIVIDE factor
+    (39) term -> term . MODULO factor
+
+    PLUS            reduce using rule 34 (arithmetic_expression -> arithmetic_expression PLUS term .)
+    MINUS           reduce using rule 34 (arithmetic_expression -> arithmetic_expression PLUS term .)
+    EQ              reduce using rule 34 (arithmetic_expression -> arithmetic_expression PLUS term .)
+    NE              reduce using rule 34 (arithmetic_expression -> arithmetic_expression PLUS term .)
+    LT              reduce using rule 34 (arithmetic_expression -> arithmetic_expression PLUS term .)
+    GT              reduce using rule 34 (arithmetic_expression -> arithmetic_expression PLUS term .)
+    LE              reduce using rule 34 (arithmetic_expression -> arithmetic_expression PLUS term .)
+    GE              reduce using rule 34 (arithmetic_expression -> arithmetic_expression PLUS term .)
+    AND             reduce using rule 34 (arithmetic_expression -> arithmetic_expression PLUS term .)
+    OR              reduce using rule 34 (arithmetic_expression -> arithmetic_expression PLUS term .)
+    SEMICOLON       reduce using rule 34 (arithmetic_expression -> arithmetic_expression PLUS term .)
+    COMMA           reduce using rule 34 (arithmetic_expression -> arithmetic_expression PLUS term .)
+    RPAREN          reduce using rule 34 (arithmetic_expression -> arithmetic_expression PLUS term .)
+    TIMES           shift and go to state 75
+    DIVIDE          shift and go to state 76
+    MODULO          shift and go to state 77
+
+
+state 108
+
+    (35) arithmetic_expression -> arithmetic_expression MINUS term .
+    (37) term -> term . TIMES factor
+    (38) term -> term . DIVIDE factor
+    (39) term -> term . MODULO factor
+
+    PLUS            reduce using rule 35 (arithmetic_expression -> arithmetic_expression MINUS term .)
+    MINUS           reduce using rule 35 (arithmetic_expression -> arithmetic_expression MINUS term .)
+    EQ              reduce using rule 35 (arithmetic_expression -> arithmetic_expression MINUS term .)
+    NE              reduce using rule 35 (arithmetic_expression -> arithmetic_expression MINUS term .)
+    LT              reduce using rule 35 (arithmetic_expression -> arithmetic_expression MINUS term .)
+    GT              reduce using rule 35 (arithmetic_expression -> arithmetic_expression MINUS term .)
+    LE              reduce using rule 35 (arithmetic_expression -> arithmetic_expression MINUS term .)
+    GE              reduce using rule 35 (arithmetic_expression -> arithmetic_expression MINUS term .)
+    AND             reduce using rule 35 (arithmetic_expression -> arithmetic_expression MINUS term .)
+    OR              reduce using rule 35 (arithmetic_expression -> arithmetic_expression MINUS term .)
+    SEMICOLON       reduce using rule 35 (arithmetic_expression -> arithmetic_expression MINUS term .)
+    COMMA           reduce using rule 35 (arithmetic_expression -> arithmetic_expression MINUS term .)
+    RPAREN          reduce using rule 35 (arithmetic_expression -> arithmetic_expression MINUS term .)
+    TIMES           shift and go to state 75
+    DIVIDE          shift and go to state 76
+    MODULO          shift and go to state 77
+
+
+state 109
+
+    (37) term -> term TIMES factor .
+
+    TIMES           reduce using rule 37 (term -> term TIMES factor .)
+    DIVIDE          reduce using rule 37 (term -> term TIMES factor .)
+    MODULO          reduce using rule 37 (term -> term TIMES factor .)
+    PLUS            reduce using rule 37 (term -> term TIMES factor .)
+    MINUS           reduce using rule 37 (term -> term TIMES factor .)
+    EQ              reduce using rule 37 (term -> term TIMES factor .)
+    NE              reduce using rule 37 (term -> term TIMES factor .)
+    LT              reduce using rule 37 (term -> term TIMES factor .)
+    GT              reduce using rule 37 (term -> term TIMES factor .)
+    LE              reduce using rule 37 (term -> term TIMES factor .)
+    GE              reduce using rule 37 (term -> term TIMES factor .)
+    AND             reduce using rule 37 (term -> term TIMES factor .)
+    OR              reduce using rule 37 (term -> term TIMES factor .)
+    SEMICOLON       reduce using rule 37 (term -> term TIMES factor .)
+    COMMA           reduce using rule 37 (term -> term TIMES factor .)
+    RPAREN          reduce using rule 37 (term -> term TIMES factor .)
+
+
+state 110
+
+    (38) term -> term DIVIDE factor .
+
+    TIMES           reduce using rule 38 (term -> term DIVIDE factor .)
+    DIVIDE          reduce using rule 38 (term -> term DIVIDE factor .)
+    MODULO          reduce using rule 38 (term -> term DIVIDE factor .)
+    PLUS            reduce using rule 38 (term -> term DIVIDE factor .)
+    MINUS           reduce using rule 38 (term -> term DIVIDE factor .)
+    EQ              reduce using rule 38 (term -> term DIVIDE factor .)
+    NE              reduce using rule 38 (term -> term DIVIDE factor .)
+    LT              reduce using rule 38 (term -> term DIVIDE factor .)
+    GT              reduce using rule 38 (term -> term DIVIDE factor .)
+    LE              reduce using rule 38 (term -> term DIVIDE factor .)
+    GE              reduce using rule 38 (term -> term DIVIDE factor .)
+    AND             reduce using rule 38 (term -> term DIVIDE factor .)
+    OR              reduce using rule 38 (term -> term DIVIDE factor .)
+    SEMICOLON       reduce using rule 38 (term -> term DIVIDE factor .)
+    COMMA           reduce using rule 38 (term -> term DIVIDE factor .)
+    RPAREN          reduce using rule 38 (term -> term DIVIDE factor .)
+
+
+state 111
+
+    (39) term -> term MODULO factor .
+
+    TIMES           reduce using rule 39 (term -> term MODULO factor .)
+    DIVIDE          reduce using rule 39 (term -> term MODULO factor .)
+    MODULO          reduce using rule 39 (term -> term MODULO factor .)
+    PLUS            reduce using rule 39 (term -> term MODULO factor .)
+    MINUS           reduce using rule 39 (term -> term MODULO factor .)
+    EQ              reduce using rule 39 (term -> term MODULO factor .)
+    NE              reduce using rule 39 (term -> term MODULO factor .)
+    LT              reduce using rule 39 (term -> term MODULO factor .)
+    GT              reduce using rule 39 (term -> term MODULO factor .)
+    LE              reduce using rule 39 (term -> term MODULO factor .)
+    GE              reduce using rule 39 (term -> term MODULO factor .)
+    AND             reduce using rule 39 (term -> term MODULO factor .)
+    OR              reduce using rule 39 (term -> term MODULO factor .)
+    SEMICOLON       reduce using rule 39 (term -> term MODULO factor .)
+    COMMA           reduce using rule 39 (term -> term MODULO factor .)
+    RPAREN          reduce using rule 39 (term -> term MODULO factor .)
+
+
+state 112
+
+    (50) primary -> LPAREN expression RPAREN .
+
+    TIMES           reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    DIVIDE          reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    MODULO          reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    PLUS            reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    MINUS           reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    EQ              reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    NE              reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    LT              reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    GT              reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    LE              reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    GE              reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    AND             reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    OR              reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    SEMICOLON       reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    COMMA           reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+    RPAREN          reduce using rule 50 (primary -> LPAREN expression RPAREN .)
+
+
+state 113
+
+    (67) print_statement -> PRINT LPAREN expression RPAREN . SEMICOLON
+
+    SEMICOLON       shift and go to state 124
+
+
+state 114
+
+    (64) argument_list -> expression COMMA argument_list .
+
+    RPAREN          reduce using rule 64 (argument_list -> expression COMMA argument_list .)
+
+
+state 115
+
+    (14) var_declaration -> VAR ID COLON type SEMICOLON .
+
+    VAR             reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    ID              reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    IF              reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    WHILE           reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    FOR             reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    FUNCTION        reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    RETURN          reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    PRINT           reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    RBRACE          reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    PLUS            reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    MINUS           reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    NOT             reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    INTEGER_CONST   reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    FLOAT_CONST     reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    STRING_CONST    reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    TRUE            reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    FALSE           reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+    LPAREN          reduce using rule 14 (var_declaration -> VAR ID COLON type SEMICOLON .)
+
+
+state 116
+
+    (15) var_declaration -> VAR ID COLON type ASSIGN . expression SEMICOLON
+    (22) expression -> . logical_expression
+    (23) logical_expression -> . comparison_expression
+    (24) logical_expression -> . logical_expression AND comparison_expression
+    (25) logical_expression -> . logical_expression OR comparison_expression
+    (26) comparison_expression -> . arithmetic_expression
+    (27) comparison_expression -> . comparison_expression EQ arithmetic_expression
+    (28) comparison_expression -> . comparison_expression NE arithmetic_expression
+    (29) comparison_expression -> . comparison_expression LT arithmetic_expression
+    (30) comparison_expression -> . comparison_expression GT arithmetic_expression
+    (31) comparison_expression -> . comparison_expression LE arithmetic_expression
+    (32) comparison_expression -> . comparison_expression GE arithmetic_expression
+    (33) arithmetic_expression -> . term
+    (34) arithmetic_expression -> . arithmetic_expression PLUS term
+    (35) arithmetic_expression -> . arithmetic_expression MINUS term
+    (36) term -> . factor
+    (37) term -> . term TIMES factor
+    (38) term -> . term DIVIDE factor
+    (39) term -> . term MODULO factor
+    (40) factor -> . primary
+    (41) factor -> . PLUS factor
+    (42) factor -> . MINUS factor
+    (43) factor -> . NOT factor
+    (44) primary -> . ID
+    (45) primary -> . INTEGER_CONST
+    (46) primary -> . FLOAT_CONST
+    (47) primary -> . STRING_CONST
+    (48) primary -> . TRUE
+    (49) primary -> . FALSE
+    (50) primary -> . LPAREN expression RPAREN
+    (51) primary -> . function_call
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+
+    PLUS            shift and go to state 41
+    MINUS           shift and go to state 42
+    NOT             shift and go to state 45
+    ID              shift and go to state 46
+    INTEGER_CONST   shift and go to state 47
+    FLOAT_CONST     shift and go to state 48
+    STRING_CONST    shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    LPAREN          shift and go to state 52
+
+    expression                     shift and go to state 125
+    logical_expression             shift and go to state 37
+    comparison_expression          shift and go to state 38
+    arithmetic_expression          shift and go to state 39
+    term                           shift and go to state 40
+    factor                         shift and go to state 43
+    primary                        shift and go to state 44
+    function_call                  shift and go to state 53
+
+state 117
+
+    (52) if_statement -> IF LPAREN expression RPAREN LBRACE . block RBRACE
+    (53) if_statement -> IF LPAREN expression RPAREN LBRACE . block RBRACE ELSE LBRACE block RBRACE
+    (2) block -> . statement_list
+    (3) statement_list -> . statement
+    (4) statement_list -> . statement statement_list
+    (5) statement -> . var_declaration
+    (6) statement -> . assignment
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) statement -> . for_statement
+    (10) statement -> . function_declaration
+    (11) statement -> . function_call SEMICOLON
+    (12) statement -> . return_statement
+    (13) statement -> . print_statement
+    (14) var_declaration -> . VAR ID COLON type SEMICOLON
+    (15) var_declaration -> . VAR ID COLON type ASSIGN expression SEMICOLON
+    (21) assignment -> . ID ASSIGN expression SEMICOLON
+    (52) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE
+    (53) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE
+    (54) while_statement -> . WHILE LPAREN expression RPAREN LBRACE block RBRACE
+    (55) for_statement -> . FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE
+    (56) function_declaration -> . FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE
+    (57) function_declaration -> . FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+    (65) return_statement -> . RETURN expression SEMICOLON
+    (66) return_statement -> . RETURN SEMICOLON
+    (67) print_statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+
+    VAR             shift and go to state 18
+    ID              shift and go to state 5
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    FUNCTION        shift and go to state 22
+    RETURN          shift and go to state 23
+    PRINT           shift and go to state 24
+
+    block                          shift and go to state 126
+    statement_list                 shift and go to state 7
+    statement                      shift and go to state 8
+    var_declaration                shift and go to state 9
+    assignment                     shift and go to state 10
+    if_statement                   shift and go to state 11
+    while_statement                shift and go to state 12
+    for_statement                  shift and go to state 13
+    function_declaration           shift and go to state 14
+    function_call                  shift and go to state 15
+    return_statement               shift and go to state 16
+    print_statement                shift and go to state 17
+
+state 118
+
+    (54) while_statement -> WHILE LPAREN expression RPAREN LBRACE . block RBRACE
+    (2) block -> . statement_list
+    (3) statement_list -> . statement
+    (4) statement_list -> . statement statement_list
+    (5) statement -> . var_declaration
+    (6) statement -> . assignment
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) statement -> . for_statement
+    (10) statement -> . function_declaration
+    (11) statement -> . function_call SEMICOLON
+    (12) statement -> . return_statement
+    (13) statement -> . print_statement
+    (14) var_declaration -> . VAR ID COLON type SEMICOLON
+    (15) var_declaration -> . VAR ID COLON type ASSIGN expression SEMICOLON
+    (21) assignment -> . ID ASSIGN expression SEMICOLON
+    (52) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE
+    (53) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE
+    (54) while_statement -> . WHILE LPAREN expression RPAREN LBRACE block RBRACE
+    (55) for_statement -> . FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE
+    (56) function_declaration -> . FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE
+    (57) function_declaration -> . FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+    (65) return_statement -> . RETURN expression SEMICOLON
+    (66) return_statement -> . RETURN SEMICOLON
+    (67) print_statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+
+    VAR             shift and go to state 18
+    ID              shift and go to state 5
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    FUNCTION        shift and go to state 22
+    RETURN          shift and go to state 23
+    PRINT           shift and go to state 24
+
+    block                          shift and go to state 127
+    statement_list                 shift and go to state 7
+    statement                      shift and go to state 8
+    var_declaration                shift and go to state 9
+    assignment                     shift and go to state 10
+    if_statement                   shift and go to state 11
+    while_statement                shift and go to state 12
+    for_statement                  shift and go to state 13
+    function_declaration           shift and go to state 14
+    function_call                  shift and go to state 15
+    return_statement               shift and go to state 16
+    print_statement                shift and go to state 17
+
+state 119
+
+    (55) for_statement -> FOR LPAREN var_declaration expression SEMICOLON . assignment RPAREN LBRACE block RBRACE
+    (21) assignment -> . ID ASSIGN expression SEMICOLON
+
+    ID              shift and go to state 129
+
+    assignment                     shift and go to state 128
+
+state 120
+
+    (60) parameter -> ID COLON . type
+    (16) type -> . INTEGER
+    (17) type -> . FLOAT
+    (18) type -> . STRING
+    (19) type -> . BOOLEAN
+    (20) type -> . VOID
+
+    INTEGER         shift and go to state 87
+    FLOAT           shift and go to state 88
+    STRING          shift and go to state 89
+    BOOLEAN         shift and go to state 90
+    VOID            shift and go to state 91
+
+    type                           shift and go to state 130
+
+state 121
+
+    (56) function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN . COLON type LBRACE block RBRACE
+
+    COLON           shift and go to state 131
+
+
+state 122
+
+    (57) function_declaration -> FUNCTION ID LPAREN RPAREN COLON . type LBRACE block RBRACE
+    (16) type -> . INTEGER
+    (17) type -> . FLOAT
+    (18) type -> . STRING
+    (19) type -> . BOOLEAN
+    (20) type -> . VOID
+
+    INTEGER         shift and go to state 87
+    FLOAT           shift and go to state 88
+    STRING          shift and go to state 89
+    BOOLEAN         shift and go to state 90
+    VOID            shift and go to state 91
+
+    type                           shift and go to state 132
+
+state 123
+
+    (59) parameter_list -> parameter COMMA . parameter_list
+    (58) parameter_list -> . parameter
+    (59) parameter_list -> . parameter COMMA parameter_list
+    (60) parameter -> . ID COLON type
+
+    ID              shift and go to state 95
+
+    parameter                      shift and go to state 98
+    parameter_list                 shift and go to state 133
+
+state 124
+
+    (67) print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .
+
+    VAR             reduce using rule 67 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    ID              reduce using rule 67 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    IF              reduce using rule 67 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    WHILE           reduce using rule 67 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    FOR             reduce using rule 67 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    FUNCTION        reduce using rule 67 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    RETURN          reduce using rule 67 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    PRINT           reduce using rule 67 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    RBRACE          reduce using rule 67 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+
+
+state 125
+
+    (15) var_declaration -> VAR ID COLON type ASSIGN expression . SEMICOLON
+
+    SEMICOLON       shift and go to state 134
+
+
+state 126
+
+    (52) if_statement -> IF LPAREN expression RPAREN LBRACE block . RBRACE
+    (53) if_statement -> IF LPAREN expression RPAREN LBRACE block . RBRACE ELSE LBRACE block RBRACE
+
+    RBRACE          shift and go to state 135
+
+
+state 127
+
+    (54) while_statement -> WHILE LPAREN expression RPAREN LBRACE block . RBRACE
+
+    RBRACE          shift and go to state 136
+
+
+state 128
+
+    (55) for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment . RPAREN LBRACE block RBRACE
+
+    RPAREN          shift and go to state 137
+
+
+state 129
+
+    (21) assignment -> ID . ASSIGN expression SEMICOLON
+
+    ASSIGN          shift and go to state 25
+
+
+state 130
+
+    (60) parameter -> ID COLON type .
+
+    COMMA           reduce using rule 60 (parameter -> ID COLON type .)
+    RPAREN          reduce using rule 60 (parameter -> ID COLON type .)
+
+
+state 131
+
+    (56) function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON . type LBRACE block RBRACE
+    (16) type -> . INTEGER
+    (17) type -> . FLOAT
+    (18) type -> . STRING
+    (19) type -> . BOOLEAN
+    (20) type -> . VOID
+
+    INTEGER         shift and go to state 87
+    FLOAT           shift and go to state 88
+    STRING          shift and go to state 89
+    BOOLEAN         shift and go to state 90
+    VOID            shift and go to state 91
+
+    type                           shift and go to state 138
+
+state 132
+
+    (57) function_declaration -> FUNCTION ID LPAREN RPAREN COLON type . LBRACE block RBRACE
+
+    LBRACE          shift and go to state 139
+
+
+state 133
+
+    (59) parameter_list -> parameter COMMA parameter_list .
+
+    RPAREN          reduce using rule 59 (parameter_list -> parameter COMMA parameter_list .)
+
+
+state 134
+
+    (15) var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .
+
+    VAR             reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    ID              reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    IF              reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    WHILE           reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    FOR             reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    FUNCTION        reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    RETURN          reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    PRINT           reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    RBRACE          reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    PLUS            reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    MINUS           reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    NOT             reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    INTEGER_CONST   reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    FLOAT_CONST     reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    STRING_CONST    reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    TRUE            reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    FALSE           reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+    LPAREN          reduce using rule 15 (var_declaration -> VAR ID COLON type ASSIGN expression SEMICOLON .)
+
+
+state 135
+
+    (52) if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE .
+    (53) if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE . ELSE LBRACE block RBRACE
+
+    VAR             reduce using rule 52 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE .)
+    ID              reduce using rule 52 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE .)
+    IF              reduce using rule 52 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE .)
+    WHILE           reduce using rule 52 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE .)
+    FOR             reduce using rule 52 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE .)
+    FUNCTION        reduce using rule 52 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE .)
+    RETURN          reduce using rule 52 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE .)
+    PRINT           reduce using rule 52 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE .)
+    RBRACE          reduce using rule 52 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE .)
+    ELSE            shift and go to state 140
+
+
+state 136
+
+    (54) while_statement -> WHILE LPAREN expression RPAREN LBRACE block RBRACE .
+
+    VAR             reduce using rule 54 (while_statement -> WHILE LPAREN expression RPAREN LBRACE block RBRACE .)
+    ID              reduce using rule 54 (while_statement -> WHILE LPAREN expression RPAREN LBRACE block RBRACE .)
+    IF              reduce using rule 54 (while_statement -> WHILE LPAREN expression RPAREN LBRACE block RBRACE .)
+    WHILE           reduce using rule 54 (while_statement -> WHILE LPAREN expression RPAREN LBRACE block RBRACE .)
+    FOR             reduce using rule 54 (while_statement -> WHILE LPAREN expression RPAREN LBRACE block RBRACE .)
+    FUNCTION        reduce using rule 54 (while_statement -> WHILE LPAREN expression RPAREN LBRACE block RBRACE .)
+    RETURN          reduce using rule 54 (while_statement -> WHILE LPAREN expression RPAREN LBRACE block RBRACE .)
+    PRINT           reduce using rule 54 (while_statement -> WHILE LPAREN expression RPAREN LBRACE block RBRACE .)
+    RBRACE          reduce using rule 54 (while_statement -> WHILE LPAREN expression RPAREN LBRACE block RBRACE .)
+
+
+state 137
+
+    (55) for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN . LBRACE block RBRACE
+
+    LBRACE          shift and go to state 141
+
+
+state 138
+
+    (56) function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON type . LBRACE block RBRACE
+
+    LBRACE          shift and go to state 142
+
+
+state 139
+
+    (57) function_declaration -> FUNCTION ID LPAREN RPAREN COLON type LBRACE . block RBRACE
+    (2) block -> . statement_list
+    (3) statement_list -> . statement
+    (4) statement_list -> . statement statement_list
+    (5) statement -> . var_declaration
+    (6) statement -> . assignment
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) statement -> . for_statement
+    (10) statement -> . function_declaration
+    (11) statement -> . function_call SEMICOLON
+    (12) statement -> . return_statement
+    (13) statement -> . print_statement
+    (14) var_declaration -> . VAR ID COLON type SEMICOLON
+    (15) var_declaration -> . VAR ID COLON type ASSIGN expression SEMICOLON
+    (21) assignment -> . ID ASSIGN expression SEMICOLON
+    (52) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE
+    (53) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE
+    (54) while_statement -> . WHILE LPAREN expression RPAREN LBRACE block RBRACE
+    (55) for_statement -> . FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE
+    (56) function_declaration -> . FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE
+    (57) function_declaration -> . FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+    (65) return_statement -> . RETURN expression SEMICOLON
+    (66) return_statement -> . RETURN SEMICOLON
+    (67) print_statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+
+    VAR             shift and go to state 18
+    ID              shift and go to state 5
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    FUNCTION        shift and go to state 22
+    RETURN          shift and go to state 23
+    PRINT           shift and go to state 24
+
+    block                          shift and go to state 143
+    statement_list                 shift and go to state 7
+    statement                      shift and go to state 8
+    var_declaration                shift and go to state 9
+    assignment                     shift and go to state 10
+    if_statement                   shift and go to state 11
+    while_statement                shift and go to state 12
+    for_statement                  shift and go to state 13
+    function_declaration           shift and go to state 14
+    function_call                  shift and go to state 15
+    return_statement               shift and go to state 16
+    print_statement                shift and go to state 17
+
+state 140
+
+    (53) if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE ELSE . LBRACE block RBRACE
+
+    LBRACE          shift and go to state 144
+
+
+state 141
+
+    (55) for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE . block RBRACE
+    (2) block -> . statement_list
+    (3) statement_list -> . statement
+    (4) statement_list -> . statement statement_list
+    (5) statement -> . var_declaration
+    (6) statement -> . assignment
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) statement -> . for_statement
+    (10) statement -> . function_declaration
+    (11) statement -> . function_call SEMICOLON
+    (12) statement -> . return_statement
+    (13) statement -> . print_statement
+    (14) var_declaration -> . VAR ID COLON type SEMICOLON
+    (15) var_declaration -> . VAR ID COLON type ASSIGN expression SEMICOLON
+    (21) assignment -> . ID ASSIGN expression SEMICOLON
+    (52) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE
+    (53) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE
+    (54) while_statement -> . WHILE LPAREN expression RPAREN LBRACE block RBRACE
+    (55) for_statement -> . FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE
+    (56) function_declaration -> . FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE
+    (57) function_declaration -> . FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+    (65) return_statement -> . RETURN expression SEMICOLON
+    (66) return_statement -> . RETURN SEMICOLON
+    (67) print_statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+
+    VAR             shift and go to state 18
+    ID              shift and go to state 5
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    FUNCTION        shift and go to state 22
+    RETURN          shift and go to state 23
+    PRINT           shift and go to state 24
+
+    var_declaration                shift and go to state 9
+    assignment                     shift and go to state 10
+    block                          shift and go to state 145
+    statement_list                 shift and go to state 7
+    statement                      shift and go to state 8
+    if_statement                   shift and go to state 11
+    while_statement                shift and go to state 12
+    for_statement                  shift and go to state 13
+    function_declaration           shift and go to state 14
+    function_call                  shift and go to state 15
+    return_statement               shift and go to state 16
+    print_statement                shift and go to state 17
+
+state 142
+
+    (56) function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE . block RBRACE
+    (2) block -> . statement_list
+    (3) statement_list -> . statement
+    (4) statement_list -> . statement statement_list
+    (5) statement -> . var_declaration
+    (6) statement -> . assignment
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) statement -> . for_statement
+    (10) statement -> . function_declaration
+    (11) statement -> . function_call SEMICOLON
+    (12) statement -> . return_statement
+    (13) statement -> . print_statement
+    (14) var_declaration -> . VAR ID COLON type SEMICOLON
+    (15) var_declaration -> . VAR ID COLON type ASSIGN expression SEMICOLON
+    (21) assignment -> . ID ASSIGN expression SEMICOLON
+    (52) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE
+    (53) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE
+    (54) while_statement -> . WHILE LPAREN expression RPAREN LBRACE block RBRACE
+    (55) for_statement -> . FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE
+    (56) function_declaration -> . FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE
+    (57) function_declaration -> . FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+    (65) return_statement -> . RETURN expression SEMICOLON
+    (66) return_statement -> . RETURN SEMICOLON
+    (67) print_statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+
+    VAR             shift and go to state 18
+    ID              shift and go to state 5
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    FUNCTION        shift and go to state 22
+    RETURN          shift and go to state 23
+    PRINT           shift and go to state 24
+
+    block                          shift and go to state 146
+    statement_list                 shift and go to state 7
+    statement                      shift and go to state 8
+    var_declaration                shift and go to state 9
+    assignment                     shift and go to state 10
+    if_statement                   shift and go to state 11
+    while_statement                shift and go to state 12
+    for_statement                  shift and go to state 13
+    function_declaration           shift and go to state 14
+    function_call                  shift and go to state 15
+    return_statement               shift and go to state 16
+    print_statement                shift and go to state 17
+
+state 143
+
+    (57) function_declaration -> FUNCTION ID LPAREN RPAREN COLON type LBRACE block . RBRACE
+
+    RBRACE          shift and go to state 147
+
+
+state 144
+
+    (53) if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE . block RBRACE
+    (2) block -> . statement_list
+    (3) statement_list -> . statement
+    (4) statement_list -> . statement statement_list
+    (5) statement -> . var_declaration
+    (6) statement -> . assignment
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) statement -> . for_statement
+    (10) statement -> . function_declaration
+    (11) statement -> . function_call SEMICOLON
+    (12) statement -> . return_statement
+    (13) statement -> . print_statement
+    (14) var_declaration -> . VAR ID COLON type SEMICOLON
+    (15) var_declaration -> . VAR ID COLON type ASSIGN expression SEMICOLON
+    (21) assignment -> . ID ASSIGN expression SEMICOLON
+    (52) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE
+    (53) if_statement -> . IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE
+    (54) while_statement -> . WHILE LPAREN expression RPAREN LBRACE block RBRACE
+    (55) for_statement -> . FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE
+    (56) function_declaration -> . FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE
+    (57) function_declaration -> . FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE
+    (61) function_call -> . ID LPAREN argument_list RPAREN
+    (62) function_call -> . ID LPAREN RPAREN
+    (65) return_statement -> . RETURN expression SEMICOLON
+    (66) return_statement -> . RETURN SEMICOLON
+    (67) print_statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+
+    VAR             shift and go to state 18
+    ID              shift and go to state 5
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    FUNCTION        shift and go to state 22
+    RETURN          shift and go to state 23
+    PRINT           shift and go to state 24
+
+    block                          shift and go to state 148
+    statement_list                 shift and go to state 7
+    statement                      shift and go to state 8
+    var_declaration                shift and go to state 9
+    assignment                     shift and go to state 10
+    if_statement                   shift and go to state 11
+    while_statement                shift and go to state 12
+    for_statement                  shift and go to state 13
+    function_declaration           shift and go to state 14
+    function_call                  shift and go to state 15
+    return_statement               shift and go to state 16
+    print_statement                shift and go to state 17
+
+state 145
+
+    (55) for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block . RBRACE
+
+    RBRACE          shift and go to state 149
+
+
+state 146
+
+    (56) function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block . RBRACE
+
+    RBRACE          shift and go to state 150
+
+
+state 147
+
+    (57) function_declaration -> FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE .
+
+    VAR             reduce using rule 57 (function_declaration -> FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE .)
+    ID              reduce using rule 57 (function_declaration -> FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE .)
+    IF              reduce using rule 57 (function_declaration -> FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE .)
+    WHILE           reduce using rule 57 (function_declaration -> FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE .)
+    FOR             reduce using rule 57 (function_declaration -> FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE .)
+    FUNCTION        reduce using rule 57 (function_declaration -> FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE .)
+    RETURN          reduce using rule 57 (function_declaration -> FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE .)
+    PRINT           reduce using rule 57 (function_declaration -> FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE .)
+    RBRACE          reduce using rule 57 (function_declaration -> FUNCTION ID LPAREN RPAREN COLON type LBRACE block RBRACE .)
+
+
+state 148
+
+    (53) if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block . RBRACE
+
+    RBRACE          shift and go to state 151
+
+
+state 149
+
+    (55) for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE .
+
+    VAR             reduce using rule 55 (for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE .)
+    ID              reduce using rule 55 (for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE .)
+    IF              reduce using rule 55 (for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE .)
+    WHILE           reduce using rule 55 (for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE .)
+    FOR             reduce using rule 55 (for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE .)
+    FUNCTION        reduce using rule 55 (for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE .)
+    RETURN          reduce using rule 55 (for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE .)
+    PRINT           reduce using rule 55 (for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE .)
+    RBRACE          reduce using rule 55 (for_statement -> FOR LPAREN var_declaration expression SEMICOLON assignment RPAREN LBRACE block RBRACE .)
+
+
+state 150
+
+    (56) function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE .
+
+    VAR             reduce using rule 56 (function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE .)
+    ID              reduce using rule 56 (function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE .)
+    IF              reduce using rule 56 (function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE .)
+    WHILE           reduce using rule 56 (function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE .)
+    FOR             reduce using rule 56 (function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE .)
+    FUNCTION        reduce using rule 56 (function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE .)
+    RETURN          reduce using rule 56 (function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE .)
+    PRINT           reduce using rule 56 (function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE .)
+    RBRACE          reduce using rule 56 (function_declaration -> FUNCTION ID LPAREN parameter_list RPAREN COLON type LBRACE block RBRACE .)
+
+
+state 151
+
+    (53) if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE .
+
+    VAR             reduce using rule 53 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE .)
+    ID              reduce using rule 53 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE .)
+    IF              reduce using rule 53 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE .)
+    WHILE           reduce using rule 53 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE .)
+    FOR             reduce using rule 53 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE .)
+    FUNCTION        reduce using rule 53 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE .)
+    RETURN          reduce using rule 53 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE .)
+    PRINT           reduce using rule 53 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE .)
+    RBRACE          reduce using rule 53 (if_statement -> IF LPAREN expression RPAREN LBRACE block RBRACE ELSE LBRACE block RBRACE .)
+
